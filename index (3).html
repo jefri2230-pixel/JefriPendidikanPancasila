@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clash of Champions: Sejarah Lahirnya Pancasila</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tone.js untuk Efek Suara Sintetis Tanpa URL Eksternal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: '#101B35',
+            surface: '#202B43',
+            neon: '#258BFF',
+            gold: '#F5C75E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 4s ease-in-out infinite',
+            'glow': 'glow 2.5s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 10px rgba(37, 139, 255, 0.4), 0 0 20px rgba(245, 199, 94, 0.2)' },
+              '100%': { boxShadow: '0 0 22px rgba(37, 139, 255, 0.8), 0 0 35px rgba(245, 199, 94, 0.5)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CUSTOM CSS & ARENA EFFECTS (style.css terintegrasi)
+       ========================================================================== */
+    :root {
+      --navy: #101B35;
+      --surface: #202B43;
+      --neon: #258BFF;
+      --gold: #F5C75E;
+    }
+
+    body {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(37, 139, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(245, 199, 94, 0.14) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Efek Glassmorphism & Kartu Arena */
+    .arena-card {
+      background: rgba(32, 43, 67, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .arena-card:hover {
+      border-color: rgba(37, 139, 255, 0.45);
+    }
+
+    .gold-border {
+      border: 1px solid rgba(245, 199, 94, 0.5);
+      box-shadow: 0 0 20px rgba(245, 199, 94, 0.15);
+    }
+
+    /* Animasi Flip Kartu untuk Babak 1: Memory War */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner,
+    .flip-card.matched .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+    }
+    .flip-card-front {
+      background: linear-gradient(135deg, #202B43 0%, #162342 100%);
+      border: 2px solid rgba(37, 139, 255, 0.35);
+    }
+    .flip-card-back {
+      background: linear-gradient(135deg, #1b3668 0%, #202B43 100%);
+      border: 2px solid #F5C75E;
+      transform: rotateY(180deg);
+    }
+    .flip-card.matched .flip-card-back {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, #202B43 100%);
+      border-color: #10B981;
+    }
+
+    /* Drag & Drop Babak 2 */
+    .draggable-item {
+      cursor: grab;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+    .draggable-item:active {
+      cursor: grabbing;
+      transform: scale(1.02);
+    }
+    .draggable-item.dragging {
+      opacity: 0.5;
+      border-color: #F5C75E;
+    }
+
+    /* Pop-up Animasi Poin Bertambah */
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      50% { opacity: 1; transform: translateY(-28px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-52px) scale(1); }
+    }
+    .score-pop {
+      animation: floatUpFade 1.2s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101B35;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #202B43;
+      border-radius: 9999px;
+      border: 1px solid rgba(37, 139, 255, 0.3);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #258BFF;
+    }
+
+    /* Mode Cetak Sertifikat */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-print-area, #certificate-print-area * {
+        visibility: visible;
+      }
+      #certificate-print-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #101B35 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-neon selection:text-white">
+
+  <!-- Canvas Partikel Latar Belakang Arena -->
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+  <!-- Canvas Confetti Kemenangan -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Notifikasi Toast Pengganti alert() -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Indikator Floating Tambah Poin -->
+  <div id="score-pop-container" class="fixed inset-0 pointer-events-none z-50 flex items-center justify-center"></div>
+
+  <!-- ========================================================================
+       HEADER NAVIGASI GLOBAL (Tampil setelah masuk arena)
+       ======================================================================== -->
+  <header id="main-header" class="hidden sticky top-0 z-40 bg-navy/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('dashboard')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon to-blue-700 flex items-center justify-center border border-gold/50 shadow-lg">
+          <i data-lucide="shield" class="w-5 h-5 text-gold"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-sm sm:text-base tracking-wide text-white block leading-none">CLASH OF CHAMPIONS</span>
+          <span class="text-[11px] text-gold font-medium tracking-wider">PANCASILA • KELAS VII</span>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Cepat -->
+      <nav class="hidden md:flex items-center gap-1 bg-surface/80 p-1 rounded-xl border border-white/10">
+        <button onclick="app.navigate('dashboard')" data-nav="dashboard" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Arena
+        </button>
+        <button onclick="app.navigate('materi')" data-nav="materi" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Pusat Materi
+        </button>
+        <button onclick="app.navigate('leaderboard')" data-nav="leaderboard" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Klasemen
+        </button>
+        <button onclick="app.navigate('result')" data-nav="result" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i> Sertifikat
+        </button>
+      </nav>
+
+      <!-- Kontrol Kanan: Poin, Audio, Guru, Keluar -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 bg-surface px-3 py-1.5 rounded-xl border border-gold/40">
+          <i data-lucide="zap" class="w-4 h-4 text-gold"></i>
+          <span id="header-points" class="font-display font-bold text-sm text-gold">0</span>
+          <span class="text-[10px] text-slate-400">PTS</span>
+        </div>
+
+        <button id="btn-sound-toggle" onclick="soundEngine.toggle()" title="Suara Efek" class="p-2.5 rounded-xl bg-surface hover:bg-white/10 border border-white/10 text-slate-200 transition">
+          <i id="icon-sound" data-lucide="volume-2" class="w-4 h-4 text-neon"></i>
+        </button>
+
+        <button onclick="app.openTeacherModal()" title="Dashboard Guru & Backend GAS" class="p-2.5 rounded-xl bg-surface hover:bg-white/10 border border-white/10 text-gold transition flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">Guru</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigasi Mobile Bawah -->
+    <div class="md:hidden flex items-center justify-around border-t border-white/10 bg-navy/95 py-1.5 px-2">
+      <button onclick="app.navigate('dashboard')" data-nav="dashboard" class="nav-btn flex flex-col items-center p-1.5 rounded-lg text-[11px] font-medium">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i> Arena
+      </button>
+      <button onclick="app.navigate('materi')" data-nav="materi" class="nav-btn flex flex-col items-center p-1.5 rounded-lg text-[11px] font-medium">
+        <i data-lucide="book-open" class="w-4 h-4 mb-0.5"></i> Materi
+      </button>
+      <button onclick="app.navigate('leaderboard')" data-nav="leaderboard" class="nav-btn flex flex-col items-center p-1.5 rounded-lg text-[11px] font-medium">
+        <i data-lucide="trophy" class="w-4 h-4 mb-0.5"></i> Peringkat
+      </button>
+      <button onclick="app.navigate('result')" data-nav="result" class="nav-btn flex flex-col items-center p-1.5 rounded-lg text-[11px] font-medium">
+        <i data-lucide="award" class="w-4 h-4 mb-0.5"></i> Hasil
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       KONTEN UTAMA SINGLE PAGE APPLICATION (SPA)
+       ======================================================================== -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- 1. HALAMAN COVER / INTRO -->
+    <section id="view-cover" class="min-h-[88vh] flex flex-col items-center justify-center text-center py-8">
+      <!-- Badge Identitas -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/90 border border-neon/40 text-xs sm:text-sm font-medium text-blue-200 mb-6 shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+        <span>PENDIDIKAN PANCASILA • KELAS VII SMP</span>
+      </div>
+
+      <!-- Emblem / Logo Kompetisi Tanpa Wajah -->
+      <div class="relative mb-6 animate-float">
+        <div class="absolute -inset-3 rounded-full bg-gradient-to-r from-neon via-gold to-neon opacity-30 blur-xl"></div>
+        <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-surface to-navy border-2 border-gold flex items-center justify-center shadow-2xl">
+          <svg class="w-14 h-14 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+            <polygon points="12 7 13.55 10.13 17 10.63 14.5 13.07 15.09 16.5 12 14.88 8.91 16.5 9.5 13.07 7 10.63 10.45 10.13 12 7" fill="rgba(245,199,94,0.25)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Judul & Tagline -->
+      <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight text-white max-w-4xl leading-tight">
+        CLASH OF <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon via-blue-300 to-gold">CHAMPIONS</span>
+      </h1>
+      <p class="font-display font-bold text-lg sm:text-2xl text-gold mt-2 tracking-wide">
+        SEJARAH LAHIRNYA PANCASILA
+      </p>
+      <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-xl italic">
+        "Berpikir Cepat, Mengingat Tepat, Menjadi Champion!"
+      </p>
+
+      <!-- Countdown Pembukaan Kompetisi -->
+      <div class="mt-8 arena-card rounded-2xl p-4 sm:p-5 border border-neon/30 max-w-md w-full">
+        <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-2">Status Gerbang Arena Kompetisi</p>
+        <div id="cover-countdown" class="flex items-center justify-center gap-3 font-display">
+          <div class="bg-navy/90 px-3 py-2 rounded-xl border border-white/10 min-w-[64px]">
+            <span id="cd-min" class="text-xl sm:text-2xl font-extrabold text-neon block">00</span>
+            <span class="text-[10px] text-slate-400">MENIT</span>
+          </div>
+          <span class="text-gold font-bold text-xl">:</span>
+          <div class="bg-navy/90 px-3 py-2 rounded-xl border border-white/10 min-w-[64px]">
+            <span id="cd-sec" class="text-xl sm:text-2xl font-extrabold text-gold block">05</span>
+            <span class="text-[10px] text-slate-400">DETIK</span>
+          </div>
+          <div class="bg-emerald-500/15 px-3 py-2 rounded-xl border border-emerald-500/40 text-left">
+            <span class="text-xs font-bold text-emerald-400 block">ARENA SIAP</span>
+            <span class="text-[10px] text-emerald-200">5 Babak Tantangan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Utama -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 w-full max-w-md justify-center">
+        <button onclick="app.startFromCover()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-neon to-blue-600 hover:from-blue-500 hover:to-neon text-white font-display font-bold text-base tracking-wide shadow-lg animate-glow transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+          <i data-lucide="swords" class="w-5 h-5 text-gold"></i>
+          MULAI KOMPETISI
+        </button>
+        <button onclick="app.openTeacherModal()" class="w-full sm:w-auto px-5 py-4 rounded-2xl bg-surface hover:bg-white/10 border border-white/15 text-slate-200 font-semibold text-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-gold"></i>
+          Panel Guru & GAS
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN REGISTRASI PESERTA -->
+    <section id="view-register" class="hidden min-h-[82vh] flex items-center justify-center py-6">
+      <div class="arena-card rounded-3xl p-6 sm:p-10 max-w-lg w-full gold-border">
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-neon/20 border border-neon/50 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="user-plus" class="w-7 h-7 text-neon"></i>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl text-white">Registrasi Peserta Arena</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Gunakan identitas aslimu. Setiap peserta hanya tercatat satu kali untuk menjaga sportivitas.</p>
+        </div>
+
+        <form id="form-register" onsubmit="app.handleRegister(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nama Lengkap Siswa</label>
+            <input type="text" id="reg-nama" required placeholder="Contoh: Ahmad Rizky Pratama" class="w-full px-4 py-3 rounded-xl bg-navy/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-neon transition text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Kelas</label>
+              <select id="reg-kelas" required class="w-full px-4 py-3 rounded-xl bg-navy/90 border border-white/15 text-white focus:outline-none focus:border-neon transition text-sm">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="VII-A">VII-A</option>
+                <option value="VII-B">VII-B</option>
+                <option value="VII-C">VII-C</option>
+                <option value="VII-D">VII-D</option>
+                <option value="VII-E">VII-E</option>
+                <option value="VII-F">VII-F</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nomor Absen</label>
+              <input type="number" id="reg-absen" min="1" max="50" required placeholder="1 - 40" class="w-full px-4 py-3 rounded-xl bg-navy/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-neon transition text-sm" />
+            </div>
+          </div>
+
+          <!-- Pilihan Simbol Avatar Akademik (Tanpa Wajah Manusia) -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Pilih Lambang Akademik Avatar</label>
+            <div class="grid grid-cols-4 gap-2.5" id="avatar-selector">
+              <button type="button" data-icon="shield" class="avatar-opt p-3 rounded-xl bg-navy border-2 border-gold flex flex-col items-center gap-1 text-gold">
+                <i data-lucide="shield" class="w-5 h-5"></i>
+                <span class="text-[10px]">Perisai</span>
+              </button>
+              <button type="button" data-icon="flame" class="avatar-opt p-3 rounded-xl bg-navy border border-white/15 flex flex-col items-center gap-1 text-slate-300 hover:border-neon">
+                <i data-lucide="flame" class="w-5 h-5"></i>
+                <span class="text-[10px]">Obor</span>
+              </button>
+              <button type="button" data-icon="compass" class="avatar-opt p-3 rounded-xl bg-navy border border-white/15 flex flex-col items-center gap-1 text-slate-300 hover:border-neon">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+                <span class="text-[10px]">Kompas</span>
+              </button>
+              <button type="button" data-icon="crown" class="avatar-opt p-3 rounded-xl bg-navy border border-white/15 flex flex-col items-center gap-1 text-slate-300 hover:border-neon">
+                <i data-lucide="crown" class="w-5 h-5"></i>
+                <span class="text-[10px]">Mahkota</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="app.navigate('cover')" class="px-5 py-3.5 rounded-xl bg-navy border border-white/15 text-slate-300 text-sm font-semibold hover:bg-white/5 transition">
+              Kembali
+            </button>
+            <button type="submit" id="btn-submit-reg" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-neon to-blue-600 hover:from-blue-500 hover:to-neon text-white font-display font-bold text-sm tracking-wide shadow-lg transition flex items-center justify-center gap-2">
+              <span>BERGABUNG KE ARENA</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN DASHBOARD PESERTA & PETA 5 BABAK -->
+    <section id="view-dashboard" class="hidden space-y-6">
+      <!-- Kartu Profil & Statistik Utama -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Profil Peserta (Avatar Simbol + Inisial, Tanpa Wajah) -->
+        <div class="arena-card rounded-2xl p-6 flex items-center gap-4 border-l-4 border-l-neon">
+          <div id="dash-avatar-box" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-neon/30 to-gold/20 border-2 border-gold flex flex-col items-center justify-center shrink-0 shadow-lg">
+            <span id="dash-initials" class="font-display font-black text-xl sm:text-2xl text-white">AR</span>
+            <span class="text-[9px] text-gold font-semibold tracking-widest uppercase">CHAMPION</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span id="dash-mode-badge" class="px-2 py-0.5 rounded-md bg-neon/20 text-neon text-[10px] font-bold uppercase">Mode: Individu</span>
+              <span id="dash-status-badge" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">Aktif</span>
+            </div>
+            <h2 id="dash-nama" class="font-display font-bold text-lg sm:text-xl text-white truncate mt-1">Nama Peserta</h2>
+            <p id="dash-meta" class="text-xs text-slate-300 mt-0.5">Kelas VII-A • Absen 01 • ID: #COC-001</p>
+          </div>
+        </div>
+
+        <!-- Ringkasan Poin & Peringkat -->
+        <div class="arena-card rounded-2xl p-6 grid grid-cols-2 gap-4 items-center">
+          <div class="bg-navy/70 p-3.5 rounded-xl border border-gold/30">
+            <span class="text-[11px] text-slate-400 block">TOTAL POIN</span>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="dash-total-points" class="font-display font-black text-2xl sm:text-3xl text-gold">0</span>
+              <span class="text-xs text-gold/80 font-semibold">PTS</span>
+            </div>
+          </div>
+          <div class="bg-navy/70 p-3.5 rounded-xl border border-neon/30">
+            <span class="text-[11px] text-slate-400 block">PERINGKAT SAAT INI</span>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="dash-rank" class="font-display font-black text-2xl sm:text-3xl text-neon">#-</span>
+              <span class="text-xs text-slate-400">Klasemen</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progres Babak & Panduan -->
+        <div class="arena-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <span class="font-semibold text-slate-300">Progres Arena Kompetisi</span>
+              <span id="dash-progress-text" class="font-display font-bold text-gold">0 / 5 Babak</span>
+            </div>
+            <div class="w-full h-3 bg-navy rounded-full overflow-hidden border border-white/10">
+              <div id="dash-progress-bar" class="h-full bg-gradient-to-r from-neon to-gold transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center gap-2">
+            <button onclick="app.navigate('materi')" class="flex-1 py-2 px-3 rounded-xl bg-neon/20 hover:bg-neon/30 border border-neon/40 text-xs font-semibold text-blue-200 transition flex items-center justify-center gap-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Pelajari Materi
+            </button>
+            <button onclick="app.toggleGuideModal(true)" class="py-2 px-3 rounded-xl bg-surface hover:bg-white/10 border border-white/15 text-xs font-semibold text-gold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Panduan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner Capaian Pembelajaran -->
+      <div class="arena-card rounded-2xl p-4 sm:p-5 border border-neon/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="p-2.5 rounded-xl bg-gold/15 text-gold shrink-0 mt-0.5">
+            <i data-lucide="target" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-sm sm:text-base text-white">Misi Utama: Sejarah Lahirnya Pancasila</h3>
+            <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+              Selesaikan ke-5 babak tantangan secara berurutan atau bebas untuk menguji pemahamanmu tentang BPUPKI, gagasan tokoh perumus, Piagam Jakarta, hingga pengesahan Pancasila 18 Agustus 1945.
+            </p>
+          </div>
+        </div>
+        <button onclick="app.navigate('result')" class="shrink-0 px-4 py-2 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-navy font-display font-bold text-xs shadow hover:opacity-95 transition">
+          Lihat Podium & Sertifikat
+        </button>
+      </div>
+
+      <!-- Grid 5 Babak Arena Kompetisi -->
+      <div>
+        <h3 class="font-display font-bold text-lg text-white mb-3 flex items-center gap-2">
+          <i data-lucide="swords" class="w-5 h-5 text-gold"></i>
+          Pilih Babak Pertandingan
+        </h3>
+        <div id="stages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Dirender dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN ARENA PERTANDINGAN (5 BABAK INTERAKTIF) -->
+    <section id="view-arena" class="hidden space-y-5">
+      <!-- Top Bar Babak Aktif -->
+      <div class="arena-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border-b-2 border-neon">
+        <div class="flex items-center gap-3">
+          <button onclick="arena.exitStage()" class="p-2 rounded-xl bg-navy hover:bg-white/10 border border-white/15 text-slate-300 transition" title="Kembali ke Dashboard">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <span id="arena-stage-tag" class="text-[11px] font-bold uppercase tracking-wider text-gold">BABAK 1</span>
+            <h2 id="arena-stage-title" class="font-display font-extrabold text-lg sm:text-xl text-white">MEMORY WAR</h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-5">
+          <!-- Skor Babak Sementara -->
+          <div class="bg-navy/90 px-3.5 py-2 rounded-xl border border-gold/40 text-center">
+            <span class="text-[10px] text-slate-400 block">SKOR BABAK</span>
+            <span id="arena-live-score" class="font-display font-extrabold text-base sm:text-lg text-gold">0</span>
+          </div>
+
+          <!-- Timer Digital -->
+          <div id="arena-timer-box" class="bg-navy/90 px-4 py-2 rounded-xl border border-neon/50 text-center min-w-[92px]">
+            <span class="text-[10px] text-slate-400 block">SISA WAKTU</span>
+            <span id="arena-timer" class="font-display font-extrabold text-base sm:text-lg text-neon">01:30</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Konten Dinamis Tiap Babak -->
+      <div id="arena-stage-body" class="arena-card rounded-3xl p-5 sm:p-8 min-h-[420px]">
+        <!-- Diisi oleh modul masing-masing babak -->
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN LEADERBOARD / KLASEMEN -->
+    <section id="view-leaderboard" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl text-white flex items-center gap-2.5">
+            <i data-lucide="trophy" class="w-7 h-7 text-gold"></i>
+            Klasemen Langsung Arena
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Peringkat diperbarui secara otomatis berdasarkan total poin tervalidasi.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="lb-filter-kelas" onchange="app.renderLeaderboard()" class="px-3.5 py-2 rounded-xl bg-surface border border-white/15 text-xs font-semibold text-white">
+            <option value="ALL">Semua Kelas</option>
+            <option value="VII-A">VII-A</option>
+            <option value="VII-B">VII-B</option>
+            <option value="VII-C">VII-C</option>
+            <option value="VII-D">VII-D</option>
+          </select>
+          <button onclick="app.syncFromGAS()" class="px-4 py-2 rounded-xl bg-neon/20 hover:bg-neon/30 border border-neon/40 text-xs font-semibold text-blue-200 flex items-center gap-1.5 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Segarkan
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel Klasemen -->
+      <div class="arena-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-navy/80 border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-3.5 px-4">Peringkat</th>
+                <th class="py-3.5 px-4">Peserta</th>
+                <th class="py-3.5 px-4">Kelas</th>
+                <th class="py-3.5 px-4">Progres Babak</th>
+                <th class="py-3.5 px-4 text-right">Total Poin</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody" class="divide-y divide-white/5 text-sm">
+              <!-- Dirender oleh JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HALAMAN CHAMPION RESULT, PODIUM, SERTIFIKAT & REFLEKSI -->
+    <section id="view-result" class="hidden space-y-8">
+      <!-- Podium Juara 1, 2, 3 -->
+      <div class="arena-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden gold-border">
+        <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-bold tracking-wider uppercase mb-2">HALL OF CHAMPIONS</span>
+        <h2 class="font-display font-black text-2xl sm:text-4xl text-white">Podium Juara Sejarah Pancasila</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Apresiasi tertinggi bagi para pemikir cepat dan pengingat tepat!</p>
+
+        <div id="podium-container" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 items-end max-w-4xl mx-auto">
+          <!-- Diisi dinamis: Juara 2 (kiri), Juara 1 (tengah), Juara 3 (kanan) -->
+        </div>
+      </div>
+
+      <!-- Rincian Skor & Sertifikat Digital -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Rincian Skor Tiap Babak + Refleksi Siswa -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="arena-card rounded-2xl p-6">
+            <h3 class="font-display font-bold text-base text-white mb-4 flex items-center gap-2">
+              <i data-lucide="bar-chart-2" class="w-4 h-4 text-neon"></i>
+              Rincian Skor Per Babak
+            </h3>
+            <div id="result-breakdown" class="space-y-2.5 text-xs">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+
+          <!-- Form Refleksi Pembelajaran (Terhubung ke Sheet REFLEKSI) -->
+          <div class="arena-card rounded-2xl p-6">
+            <h3 class="font-display font-bold text-base text-white mb-2 flex items-center gap-2">
+              <i data-lucide="message-square-heart" class="w-4 h-4 text-gold"></i>
+              Refleksi Nilai Pancasila
+            </h3>
+            <p class="text-xs text-slate-300 mb-3">Tuliskan nilai keteladanan apa yang kamu pelajari dari para pendiri bangsa dalam merumuskan Pancasila:</p>
+            <textarea id="refleksi-input" rows="3" placeholder="Contoh: Saya belajar pentingnya musyawarah mufakat dan mengutamakan persatuan bangsa di atas kepentingan pribadi..." class="w-full p-3 rounded-xl bg-navy border border-white/15 text-xs text-white focus:outline-none focus:border-neon"></textarea>
+            <button onclick="app.submitRefleksi()" class="mt-3 w-full py-2.5 rounded-xl bg-neon hover:bg-blue-600 text-white font-display font-bold text-xs transition">
+              Kirim Refleksi ke Guru
+            </button>
+          </div>
+        </div>
+
+        <!-- Sertifikat Digital yang Dapat Dicetak -->
+        <div class="lg:col-span-7">
+          <div id="certificate-print-area" class="arena-card rounded-3xl p-6 sm:p-10 border-2 border-gold bg-gradient-to-br from-navy via-[#152447] to-navy relative overflow-hidden">
+            <div class="border-2 border-gold/40 rounded-2xl p-6 sm:p-8 text-center relative">
+              <div class="w-14 h-14 rounded-2xl bg-gold/20 border border-gold flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="award" class="w-8 h-8 text-gold"></i>
+              </div>
+              <p class="text-[11px] uppercase tracking-[0.25em] text-gold font-bold">SERTIFIKAT PENGHARGAAN AKADEMIK</p>
+              <h3 class="font-display font-black text-xl sm:text-2xl text-white mt-1">CLASH OF CHAMPIONS: PANCASILA</h3>
+              <p class="text-xs text-slate-300 mt-4">Diberikan dengan bangga kepada:</p>
+              
+              <h4 id="cert-nama" class="font-display font-extrabold text-2xl sm:text-3xl text-gold mt-2 border-b border-gold/30 pb-2 inline-block px-6">
+                Nama Peserta
+              </h4>
+              <p id="cert-kelas" class="text-xs text-slate-300 mt-1">Kelas VII • SMP</p>
+
+              <p class="text-xs sm:text-sm text-slate-200 mt-4 max-w-md mx-auto leading-relaxed">
+                Telah menyelesaikan tantangan kompetisi akademik materi <strong>Sejarah Lahirnya Pancasila</strong> dengan perolehan total skor:
+              </p>
+
+              <div class="my-4 inline-flex items-center gap-3 px-5 py-2 rounded-xl bg-navy/90 border border-gold/50">
+                <span id="cert-score" class="font-display font-black text-2xl text-gold">0 POIN</span>
+                <span class="text-slate-500">|</span>
+                <span id="cert-title-badge" class="text-xs font-bold text-neon uppercase">PANCASILA SCHOLAR</span>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center text-[11px] text-slate-400">
+                <span id="cert-date">Tanggal: -</span>
+                <span>Pendidikan Pancasila Kelas VII</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex justify-end gap-3">
+            <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-navy font-display font-bold text-xs sm:text-sm shadow-lg flex items-center gap-2 hover:opacity-95 transition">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              Cetak / Simpan PDF Sertifikat
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HALAMAN PUSAT MATERI PEMBELAJARAN (11 TOPIK LENGKAP) -->
+    <section id="view-materi" class="hidden space-y-6">
+      <div class="arena-card rounded-2xl p-6 border-l-4 border-l-gold flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-gold uppercase tracking-wider">PUSAT LITERASI SEJARAH</span>
+          <h2 class="font-display font-extrabold text-2xl text-white mt-0.5">Sejarah Lahirnya Pancasila (11 Tahap Kronologis)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Pelajari seluruh materi berikut sebelum atau sesudah bertanding agar mampu menjawab setiap babak dengan akurat.</p>
+        </div>
+        <button onclick="app.navigate('dashboard')" class="shrink-0 px-5 py-2.5 rounded-xl bg-neon hover:bg-blue-600 text-white font-display font-bold text-xs transition flex items-center gap-2">
+          <i data-lucide="swords" class="w-4 h-4"></i> Siap Bertanding
+        </button>
+      </div>
+
+      <!-- Timeline Interaktif & Kartu 11 Materi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Daftar Navigasi 11 Topik -->
+        <div class="lg:col-span-4 space-y-2 max-h-[620px] overflow-y-auto pr-1" id="materi-nav-list">
+          <!-- Diisi JS -->
+        </div>
+
+        <!-- Detail Materi Terpilih + Video Edukasi & Ilustrasi SVG -->
+        <div class="lg:col-span-8">
+          <div id="materi-detail-card" class="arena-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <!-- Diisi JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL PANDUAN KOMPETISI
+       ======================================================================== -->
+  <div id="modal-guide" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="arena-card rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-neon/40 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <h3 class="font-display font-extrabold text-xl text-white flex items-center gap-2">
+          <i data-lucide="book-check" class="w-5 h-5 text-gold"></i>
+          Aturan & Mekanisme 5 Babak
+        </h3>
+        <button onclick="app.toggleGuideModal(false)" class="p-1.5 rounded-lg bg-navy text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <div class="p-3 rounded-xl bg-navy/80 border border-white/10">
+          <strong class="text-neon block">1. Babak 1: Memory War</strong>
+          Cocokkan 6 pasang kartu (tokoh dengan perannya, tanggal dengan peristiwa) sebelum waktu habis.
+        </div>
+        <div class="p-3 rounded-xl bg-navy/80 border border-white/10">
+          <strong class="text-neon block">2. Babak 2: The Timeline</strong>
+          Urutkan 6 peristiwa sejarah lahirnya Pancasila secara kronologis menggunakan fitur geser (drag & drop) atau tombol naik/turun.
+        </div>
+        <div class="p-3 rounded-xl bg-navy/80 border border-white/10">
+          <strong class="text-neon block">3. Babak 3: Quick Thinking</strong>
+          Jawab 6 soal pilihan ganda dengan batas waktu 15 detik per soal. Semakin cepat menjawab benar, semakin besar bonus poinnya!
+        </div>
+        <div class="p-3 rounded-xl bg-navy/80 border border-white/10">
+          <strong class="text-neon block">4. Babak 4: Who Am I?</strong>
+          Tebak tokoh pendiri bangsa dari petunjuk bertahap. Membuka lebih sedikit petunjuk menghasilkan poin jauh lebih tinggi.
+        </div>
+        <div class="p-3 rounded-xl bg-navy/80 border border-white/10">
+          <strong class="text-gold block">5. Babak 5: The Final Battle</strong>
+          Analisis studi kasus mendalam seputar perumusan dasar negara & Piagam Jakarta untuk merebut gelar Champion!
+        </div>
+      </div>
+      <button onclick="app.toggleGuideModal(false)" class="mt-6 w-full py-3 rounded-xl bg-neon text-white font-display font-bold text-sm">
+        Saya Mengerti, Siap Bertanding!
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL DASHBOARD GURU & KODE GOOGLE APPS SCRIPT (Code.gs)
+       ======================================================================== -->
+  <div id="modal-teacher" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="arena-card rounded-3xl max-w-5xl w-full p-6 sm:p-8 border border-gold/50 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-gold/20 text-gold">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-white">Dashboard Guru & Integrasi Backend</h3>
+            <p class="text-xs text-slate-400">Kontrol Kompetisi, Pengaturan Soal, Rekap CSV, Google Docs & Code.gs</p>
+          </div>
+        </div>
+        <button onclick="app.closeTeacherModal()" class="p-2 rounded-xl bg-navy text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Form Login Guru (PIN Default: 1945) -->
+      <div id="teacher-login-box" class="py-10 max-w-sm mx-auto text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-navy border border-gold/40 flex items-center justify-center mx-auto text-gold">
+          <i data-lucide="lock" class="w-7 h-7"></i>
+        </div>
+        <h4 class="font-display font-bold text-lg text-white">Autentikasi Pendidik</h4>
+        <p class="text-xs text-slate-300">Masukkan PIN Akses Guru untuk membuka kontrol arena (PIN Default: <strong class="text-gold">1945</strong>)</p>
+        <input type="password" id="teacher-pin-input" placeholder="Masukkan PIN Guru..." class="w-full px-4 py-3 rounded-xl bg-navy border border-white/15 text-center text-white tracking-widest font-bold focus:outline-none focus:border-gold" />
+        <button onclick="app.verifyTeacherPin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-navy font-display font-bold text-sm">
+          Buka Dashboard Guru
+        </button>
+      </div>
+
+      <!-- Panel Kontrol Guru (Setelah Login) -->
+      <div id="teacher-panel-content" class="hidden mt-5 space-y-6">
+        <!-- Tab Navigasi Guru -->
+        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+          <button onclick="teacher.switchTab('monitor')" class="t-tab px-4 py-2 rounded-xl bg-neon text-white text-xs font-bold" data-ttab="monitor">1. Pantau & Rekap</button>
+          <button onclick="teacher.switchTab('config')" class="t-tab px-4 py-2 rounded-xl bg-navy text-slate-300 text-xs font-bold" data-ttab="config">2. Mode, Waktu & Soal</button>
+          <button onclick="teacher.switchTab('gas')" class="t-tab px-4 py-2 rounded-xl bg-navy text-slate-300 text-xs font-bold" data-ttab="gas">3. Koneksi Spreadsheet & Code.gs</button>
+        </div>
+
+        <!-- TAB 1: PANTAU PESERTA, EKSPOR CSV & LAPORAN GOOGLE DOCS -->
+        <div id="ttab-monitor" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="teacher.exportCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Unduh Rekap Excel/CSV
+              </button>
+              <button onclick="teacher.generateDocsReport()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-4 h-4"></i> Buat Laporan Google Docs
+              </button>
+            </div>
+            <button onclick="teacher.resetCompetition()" class="px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/40 border border-rose-500/50 text-rose-300 text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Sesi Kompetisi
+            </button>
+          </div>
+
+          <div class="bg-navy/80 rounded-2xl border border-white/10 overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-white/10 text-slate-400">
+                  <th class="p-3">Nama Peserta</th>
+                  <th class="p-3">Kelas</th>
+                  <th class="p-3">B1</th>
+                  <th class="p-3">B2</th>
+                  <th class="p-3">B3</th>
+                  <th class="p-3">B4</th>
+                  <th class="p-3">B5</th>
+                  <th class="p-3 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-students-tbody" class="divide-y divide-white/5">
+                <!-- Diisi JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: PENGATURAN MODE, WAKTU, POIN & BANK SOAL -->
+        <div id="ttab-config" class="hidden space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-navy border border-white/10">
+              <label class="text-xs font-bold text-gold block mb-1.5">Mode Kompetisi Kelas</label>
+              <select id="cfg-mode" class="w-full p-2.5 rounded-xl bg-surface border border-white/15 text-xs text-white">
+                <option value="Individu">1. Individu</option>
+                <option value="Kelompok">2. Kelompok</option>
+                <option value="Seluruh Kelas">3. Seluruh Kelas</option>
+              </select>
+            </div>
+            <div class="p-4 rounded-2xl bg-navy border border-white/10">
+              <label class="text-xs font-bold text-gold block mb-1.5">Waktu Quick Thinking (Detik/Soal)</label>
+              <input type="number" id="cfg-qt-time" value="15" min="5" max="60" class="w-full p-2.5 rounded-xl bg-surface border border-white/15 text-xs text-white" />
+            </div>
+            <div class="p-4 rounded-2xl bg-navy border border-white/10">
+              <label class="text-xs font-bold text-gold block mb-1.5">Pengali Poin (Multiplier)</label>
+              <select id="cfg-multiplier" class="w-full p-2.5 rounded-xl bg-surface border border-white/15 text-xs text-white">
+                <option value="1">1x (Standar)</option>
+                <option value="1.5">1.5x (Babak Bonus)</option>
+                <option value="2">2x (Grand Final)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tambah Soal Kustom Babak 3 -->
+          <div class="p-4 rounded-2xl bg-navy border border-white/10 space-y-3">
+            <h5 class="font-display font-bold text-sm text-white">Tambah Soal Kustom (Babak 3: Quick Thinking)</h5>
+            <input type="text" id="custom-q-text" placeholder="Tulis pertanyaan sejarah Pancasila..." class="w-full p-2.5 rounded-xl bg-surface border border-white/15 text-xs text-white" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="custom-opt-0" placeholder="Opsi A" class="p-2 rounded-lg bg-surface border border-white/10 text-xs text-white" />
+              <input type="text" id="custom-opt-1" placeholder="Opsi B" class="p-2 rounded-lg bg-surface border border-white/10 text-xs text-white" />
+              <input type="text" id="custom-opt-2" placeholder="Opsi C" class="p-2 rounded-lg bg-surface border border-white/10 text-xs text-white" />
+              <input type="text" id="custom-opt-3" placeholder="Opsi D" class="p-2 rounded-lg bg-surface border border-white/10 text-xs text-white" />
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <select id="custom-q-ans" class="p-2 rounded-lg bg-surface border border-white/15 text-xs text-white">
+                <option value="0">Jawaban Benar: Opsi A</option>
+                <option value="1">Jawaban Benar: Opsi B</option>
+                <option value="2">Jawaban Benar: Opsi C</option>
+                <option value="3">Jawaban Benar: Opsi D</option>
+              </select>
+              <button onclick="teacher.addCustomQuestion()" class="px-4 py-2 rounded-xl bg-neon text-white text-xs font-bold">
+                + Tambahkan ke Bank Soal
+              </button>
+            </div>
+          </div>
+
+          <button onclick="teacher.saveConfig()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-navy font-display font-bold text-xs">
+            Simpan Pengaturan Kompetisi
+          </button>
+        </div>
+
+        <!-- TAB 3: KONEKSI WEB APP URL & SOURCE CODE Code.gs -->
+        <div id="ttab-gas" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-navy border border-neon/30 space-y-2">
+            <label class="text-xs font-bold text-neon block">URL Web App Google Apps Script (Opsional / Mode Online)</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="gas-endpoint-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 p-2.5 rounded-xl bg-surface border border-white/15 text-xs text-white" />
+              <button onclick="teacher.saveGasUrl()" class="px-4 py-2.5 rounded-xl bg-neon text-white text-xs font-bold">Hubungkan URL</button>
+            </div>
+            <p class="text-[11px] text-slate-400">Jika kosong, aplikasi berjalan mulus menggunakan penyimpanan lokal tervalidasi (LocalStorage) dan siap diuji langsung.</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-gold">Kode Lengkap Backend Google Apps Script (Code.gs)</span>
+              <button onclick="teacher.copyGasCode()" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-white/10 border border-white/15 text-xs text-white flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Code.gs
+              </button>
+            </div>
+            <textarea id="gas-source-code" readonly rows="12" class="w-full p-3 rounded-xl bg-[#091020] border border-white/15 font-mono text-[11px] text-emerald-300 leading-relaxed"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT ES6 ENGINE (script.js terintegrasi)
+       ======================================================================== -->
+  <script>
+    /* ==========================================================================
+       1. SOUND ENGINE (Web Audio / Tone.js - Tanpa URL Eksternal)
+       ========================================================================== */
+    const soundEngine = {
+      enabled: true,
+      synth: null,
+      init() {
+        if (!this.synth && window.Tone) {
+          this.synth = new Tone.PolySynth(Tone.Synth).toDestination();
+          this.synth.volume.value = -8;
+        }
+      },
+      toggle() {
+        this.enabled = !this.enabled;
+        const icon = document.getElementById('icon-sound');
+        if (icon) {
+          icon.setAttribute('data-lucide', this.enabled ? 'volume-2' : 'volume-x');
+          lucide.createIcons();
+        }
+        app.toast(this.enabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', 'info');
+      },
+      play(type) {
+        if (!this.enabled || !window.Tone) return;
+        try {
+          if (Tone.context.state !== 'running') Tone.start();
+          this.init();
+          const now = Tone.now();
+          if (type === 'click') {
+            this.synth.triggerAttackRelease('C5', '32n', now);
+          } else if (type === 'correct') {
+            this.synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', now);
+          } else if (type === 'wrong') {
+            this.synth.triggerAttackRelease(['Eb3', 'D3'], '8n', now);
+          } else if (type === 'win') {
+            this.synth.triggerAttackRelease('C5', '16n', now);
+            this.synth.triggerAttackRelease('E5', '16n', now + 0.12);
+            this.synth.triggerAttackRelease('G5', '16n', now + 0.24);
+            this.synth.triggerAttackRelease('C6', '4n', now + 0.36);
+          }
+        } catch (e) { /* Abaikan jika browser memblokir autoplay audio */ }
+      }
+    };
+
+    /* ==========================================================================
+       2. BANK MATERI PEMBELAJARAN (11 TOPIK KRONOLOGIS LENGKAP)
+       ========================================================================== */
+    const MATERI_DATA = [
+      {
+        id: 1,
+        date: '1942 - Awal 1945',
+        title: '1. Latar Belakang Lahirnya Pancasila',
+        summary: 'Kekalahan Jepang dalam Perang Pasifik mendorong janji kemerdekaan kepada bangsa Indonesia.',
+        content: `Pada tahun 1944, posisi Jepang dalam Perang Asia Timur Raya semakin terdesak oleh Sekutu. Untuk menarik simpati rakyat Indonesia agar bersedia membantu Jepang, Perdana Menteri Jepang Kuniaki Koiso pada 7 September 1944 memberikan janji kemerdekaan di kelak kemudian hari. Dari sinilah Jepang membentuk badan penyelidik untuk mempersiapkan kemerdekaan Indonesia, termasuk merumuskan dasar negara.`,
+        keyPoints: ['Janji Koiso (7 September 1944)', 'Jepang terdesak oleh Sekutu di Perang Pasifik', 'Kebutuhan mendesak akan dasar negara Indonesia merdeka'],
+        videoQuery: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        illustrationLabel: 'Janji Kemerdekaan & Kebangkitan Nasional 1944'
+      },
+      {
+        id: 2,
+        date: '1 Maret / 29 April 1945',
+        title: '2. Pembentukan BPUPKI',
+        summary: 'Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia (Dokuritsu Junbi Cosakai).',
+        content: `Pembentukan BPUPKI diumumkan oleh Letnan Jenderal Kumakici Harada pada 1 Maret 1945 dan diresmikan pada 29 April 1945 bertepatan dengan hari ulang tahun Kaisar Hirohito. BPUPKI diketuai oleh dr. K.R.T. Radjiman Wedyodiningrat dengan dua wakil ketua: Ichibangase Yosio (Jepang) dan R.P. Soeroso (Indonesia). Anggota BPUPKI berjumlah 67 orang (60 tokoh Indonesia dan 7 orang Jepang tanpa hak suara).`,
+        keyPoints: ['Nama Jepang: Dokuritsu Junbi Cosakai', 'Ketua: dr. K.R.T. Radjiman Wedyodiningrat', 'Tugas utama: Menyelidiki hal penting terkait persiapan kemerdekaan'],
+        illustrationLabel: 'Gedung Chuo Sangi In - Tempat Sidang BPUPKI'
+      },
+      {
+        id: 3,
+        date: '29 Mei - 1 Juni 1945',
+        title: '3. Sidang Pertama BPUPKI',
+        summary: 'Membahas rumusan dasar negara Indonesia merdeka di Gedung Chuo Sangi In.',
+        content: `Sidang resmi pertama BPUPKI berlangsung pada 29 Mei hingga 1 Juni 1945. Pada pembukaan sidang, Ketua BPUPKI dr. Radjiman Wedyodiningrat mengajukan pertanyaan pokok: "Apa dasar negara Indonesia yang akan kita bentuk?" Tiga tokoh nasional tampil menyampaikan gagasan dasar negara secara berurutan: Mr. Muhammad Yamin (29 Mei), Prof. Dr. Soepomo (31 Mei), dan Ir. Soekarno (1 Juni).`,
+        keyPoints: ['Agenda utama: Merumuskan Dasar Negara', 'Berlangsung selama 4 hari (29 Mei - 1 Juni 1945)', 'Tiga tokoh utama menyampaikan pidato rumusan dasar negara'],
+        illustrationLabel: 'Pertanyaan Pokok Ketua BPUPKI tentang Dasar Negara'
+      },
+      {
+        id: 4,
+        date: '29 Mei 1945',
+        title: '4. Gagasan Muhammad Yamin',
+        summary: 'Menyampaikan 5 asas dasar negara secara lisan dan tertulis pada hari pertama sidang.',
+        content: `Pada tanggal 29 Mei 1945, Mr. Muhammad Yamin menyampaikan usulan dasar negara secara lisan dalam pidatonya: (1) Peri Kebangsaan, (2) Peri Kemanusiaan, (3) Peri Ketuhanan, (4) Peri Kerakyatan, dan (5) Kesejahteraan Rakyat. Setelah berpidato, beliau juga menyerahkan naskah rancangan tertulis Undang-Undang Dasar yang memuat lima rumusan dasar negara.`,
+        keyPoints: ['Disampaikan tanggal 29 Mei 1945', 'Menekankan Peri Kebangsaan hingga Kesejahteraan Rakyat', 'Menyampaikan usulan lisan dan konsep tertulis'],
+        illustrationLabel: '5 Asas Kebangsaan Mr. Muhammad Yamin'
+      },
+      {
+        id: 5,
+        date: '31 Mei 1945',
+        title: '5. Gagasan Prof. Dr. Soepomo',
+        summary: 'Mengusulkan konsep Negara Integralistik dan lima prinsip dasar negara.',
+        content: `Pada tanggal 31 Mei 1945, Prof. Dr. Soepomo memaparkan teori negara integralistik (negara yang bersatu dengan seluruh rakyatnya, mengatasi semua golongan). Lima prinsip yang beliau sampaikan meliputi: (1) Persatuan, (2) Kekeluargaan, (3) Keseimbangan lahir dan batin, (4) Musyawarah, serta (5) Keadilan rakyat.`,
+        keyPoints: ['Disampaikan tanggal 31 Mei 1945', 'Konsep Negara Integralistik (Persatuan & Kekeluargaan)', 'Menolak paham individualisme dan negara kelas'],
+        illustrationLabel: 'Teori Negara Integralistik Prof. Dr. Soepomo'
+      },
+      {
+        id: 6,
+        date: '1 Juni 1945',
+        title: '6. Gagasan Ir. Soekarno & Lahirnya Istilah Pancasila',
+        summary: 'Pidato monumental yang memperkenalkan nama "Pancasila" sebagai dasar negara.',
+        content: `Pada tanggal 1 Juni 1945, Ir. Soekarno menyampaikan pidato tanpa teks yang memukau peserta sidang. Beliau mengusulkan lima prinsip: (1) Kebangsaan Indonesia, (2) Internasionalisme atau Peri Kemanusiaan, (3) Mufakat atau Demokrasi, (4) Kesejahteraan Sosial, dan (5) Ketuhanan yang Berkebudayaan. Atas saran seorang ahli bahasa, kelima asas tersebut dinamai "Pancasila". Tanggal 1 Juni diperingati sebagai Hari Lahir Pancasila.`,
+        keyPoints: ['Disampaikan tanggal 1 Juni 1945', 'Memperkenalkan istilah "Pancasila" (Panca = lima, Sila = asas)', 'Ditetapkan sebagai Hari Lahir Pancasila'],
+        illustrationLabel: '1 Juni 1945: Pidato Pancasila Ir. Soekarno'
+      },
+      {
+        id: 7,
+        date: 'Masa Reses Juni 1945',
+        title: '7. Pembentukan Panitia Sembilan',
+        summary: 'Panitia kecil yang bertugas menyelaraskan usulan golongan nasionalis dan golongan Islam.',
+        content: `Setelah sidang pertama selesai, dibentuk Panitia Kecil yang beranggotakan 8 orang, lalu disempurnakan menjadi Panitia Sembilan yang diketuai Ir. Soekarno. Anggotanya terdiri atas: Ir. Soekarno, Drs. Mohammad Hatta, Mr. A.A. Maramis, Abikoesno Tjokrosoejoso, Abdulkahar Muzakir, H. Agus Salim, Mr. Achmad Soebardjo, K.H. Wahid Hasjim, dan Mr. Muhammad Yamin.`,
+        keyPoints: ['Diketuai oleh Ir. Soekarno dengan 9 tokoh bangsa', 'Menjembatani aspirasi golongan kebangsaan dan keagamaan', 'Bertugas merumuskan mukadimah hukum dasar'],
+        illustrationLabel: '9 Tokoh Perumus Piagam Jakarta'
+      },
+      {
+        id: 8,
+        date: '22 Juni 1945',
+        title: '8. Perumusan Piagam Jakarta (Jakarta Charter)',
+        summary: 'Kesepakatan luhur Panitia Sembilan yang memuat rumusan awal Pancasila.',
+        content: `Pada tanggal 22 Juni 1945, Panitia Sembilan berhasil mencapai kesepakatan rancangan pembukaan hukum dasar yang oleh Mr. Muhammad Yamin dinamai "Piagam Jakarta" (Jakarta Charter). Di dalamnya tercantum lima sila dasar negara dengan sila pertama berbunyi: "Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya."`,
+        keyPoints: ['Disepakati pada 22 Juni 1945', 'Dinamai Piagam Jakarta oleh Muhammad Yamin', 'Menjadi cikal bakal Pembukaan UUD NRI Tahun 1945'],
+        illustrationLabel: 'Naskah Piagam Jakarta 22 Juni 1945'
+      },
+      {
+        id: 9,
+        date: '10 - 17 Juli 1945',
+        title: '9. Sidang Kedua BPUPKI',
+        summary: 'Membahas rancangan Undang-Undang Dasar, bentuk negara, dan wilayah negara.',
+        content: `Sidang kedua BPUPKI berlangsung pada 10–17 Juli 1945. Dalam sidang ini dibentuk Panitia Perancang UUD yang diketuai Ir. Soekarno. Sidang menyepakati bentuk negara kesatuan berbentuk republik, wilayah negara meliputi seluruh bekas Hindia Belanda, serta menyetujui Piagam Jakarta sebagai rancangan Pembukaan UUD.`,
+        keyPoints: ['Berlangsung 10 - 17 Juli 1945', 'Menyepakati rancangan batang tubuh UUD', 'BPUPKI dinyatakan selesai bertugas setelah sidang kedua'],
+        illustrationLabel: 'Perancangan UUD pada Sidang Kedua BPUPKI'
+      },
+      {
+        id: 10,
+        date: '7 Agustus 1945',
+        title: '10. Pembentukan PPKI (Dokuritsu Junbi Inkai)',
+        summary: 'Panitia Persiapan Kemerdekaan Indonesia untuk menyiapkan pemindahan kekuasaan.',
+        content: `Setelah BPUPKI dibubarkan pada 7 Agustus 1945, dibentuklah PPKI (Dokuritsu Junbi Inkai) dengan ketua Ir. Soekarno dan wakil ketua Drs. Mohammad Hatta. Awalnya beranggotakan 21 orang, lalu atas inisiatif bangsa Indonesia sendiri tanpa sepengetahuan Jepang ditambah 6 orang sehingga menjadi 27 anggota, menjadikannya murni badan perjuangan nasional Indonesia.`,
+        keyPoints: ['Dibentuk 7 Agustus 1945 menggantikan BPUPKI', 'Ketua: Ir. Soekarno, Wakil Ketua: Drs. Moh. Hatta', 'Beranggotakan 27 tokoh perwakilan seluruh Indonesia'],
+        illustrationLabel: 'PPKI: Badan Nasional Persiapan Kemerdekaan'
+      },
+      {
+        id: 11,
+        date: '18 Agustus 1945',
+        title: '11. Pengesahan Pancasila pada 18 Agustus 1945',
+        summary: 'Sehari setelah Proklamasi, PPKI mengesahkan UUD 1945 dan rumusan final Pancasila.',
+        content: `Pada sidang PPKI tanggal 18 Agustus 1945, demi menjaga persatuan dan keutuhan bangsa Indonesia yang majemuk (terutama aspirasi masyarakat Indonesia bagian timur), Drs. Mohammad Hatta bersama tokoh-tokoh Islam bermusyawarah dan sepakat mengubah tujuh kata pada sila pertama Piagam Jakarta menjadi "Ketuhanan Yang Maha Esa". Pada hari inilah UUD 1945 disahkan dan rumusan final Pancasila resmi menjadi dasar negara Republik Indonesia.`,
+        keyPoints: ['Perubahan sila pertama menjadi "Ketuhanan Yang Maha Esa"', 'Pengesahan UUD NRI Tahun 1945 oleh PPKI', 'Bukti nyata semangat persatuan dan toleransi para pendiri bangsa'],
+        illustrationLabel: '18 Agustus 1945: Pengesahan Final Pancasila'
+      }
+    ];
+
+    /* ==========================================================================
+       3. BANK SOAL & DATA PERMAINAN 5 BABAK (AKURAT SEJARAH PANCASILA)
+       ========================================================================== */
+    const GAME_DATA = {
+      // BABAK 1: MEMORY WAR (6 Pasang = 12 Kartu)
+      memoryPairs: [
+        { pairId: 'm1', text: '1 Juni 1945', type: 'Tanggal' },
+        { pairId: 'm1', text: 'Pidato Lahirnya Istilah Pancasila', type: 'Peristiwa' },
+        { pairId: 'm2', text: '22 Juni 1945', type: 'Tanggal' },
+        { pairId: 'm2', text: 'Kesepakatan Piagam Jakarta', type: 'Peristiwa' },
+        { pairId: 'm3', text: '18 Agustus 1945', type: 'Tanggal' },
+        { pairId: 'm3', text: 'Pengesahan UUD 1945 & Pancasila', type: 'Peristiwa' },
+        { pairId: 'm4', text: 'dr. Radjiman Wedyodiningrat', type: 'Tokoh' },
+        { pairId: 'm4', text: 'Ketua BPUPKI', type: 'Peran' },
+        { pairId: 'm5', text: 'Prof. Dr. Soepomo', type: 'Tokoh' },
+        { pairId: 'm5', text: 'Gagasan Negara Integralistik (31 Mei)', type: 'Peran' },
+        { pairId: 'm6', text: 'Mr. Muhammad Yamin', type: 'Tokoh' },
+        { pairId: 'm6', text: 'Pengusul Lisan & Tertulis 29 Mei 1945', type: 'Peran' }
+      ],
+
+      // BABAK 2: THE TIMELINE (Urutan Kronologis Benar)
+      timelineEvents: [
+        { id: 't1', order: 1, date: '29 April 1945', event: 'Peresmian BPUPKI (Dokuritsu Junbi Cosakai) diketuai dr. Radjiman Wedyodiningrat.' },
+        { id: 't2', order: 2, date: '29 Mei - 1 Juni 1945', event: 'Sidang Pertama BPUPKI membahas rumusan dasar negara oleh Yamin, Soepomo, dan Soekarno.' },
+        { id: 't3', order: 3, date: '22 Juni 1945', event: 'Panitia Sembilan merumuskan dan menandatangani Piagam Jakarta (Jakarta Charter).' },
+        { id: 't4', order: 4, date: '10 - 17 Juli 1945', event: 'Sidang Kedua BPUPKI menyepakati rancangan batang tubuh Undang-Undang Dasar.' },
+        { id: 't5', order: 5, date: '7 Agustus 1945', event: 'Pembentukan PPKI (Dokuritsu Junbi Inkai) dengan Ir. Soekarno sebagai ketua.' },
+        { id: 't6', order: 6, date: '18 Agustus 1945', event: 'PPKI mengesahkan UUD 1945 dan rumusan final Pancasila sebagai dasar negara.' }
+      ],
+
+      // BABAK 3: QUICK THINKING (Pilihan Ganda Cepat 15 Detik)
+      quickQuestions: [
+        {
+          q: 'Apa nama bahasa Jepang dari BPUPKI yang dibentuk untuk menyelidiki persiapan kemerdekaan Indonesia?',
+          options: ['Dokuritsu Junbi Inkai', 'Dokuritsu Junbi Cosakai', 'Chuo Sangi In', 'Seinendan'],
+          answer: 1
+        },
+        {
+          q: 'Tokoh yang mengusulkan lima asas dasar negara dengan konsep "Negara Integralistik" pada 31 Mei 1945 adalah...',
+          options: ['Mr. Muhammad Yamin', 'Ir. Soekarno', 'Prof. Dr. Soepomo', 'Drs. Mohammad Hatta'],
+          answer: 2
+        },
+        {
+          q: 'Siapakah tokoh Panitia Sembilan yang memberikan nama "Piagam Jakarta" pada rancangan mukadimah hukum dasar tanggal 22 Juni 1945?',
+          options: ['Mr. Muhammad Yamin', 'H. Agus Salim', 'Mr. Achmad Soebardjo', 'K.H. Wahid Hasjim'],
+          answer: 0
+        },
+        {
+          q: 'Perubahan rumusan sila pertama Piagam Jakarta menjadi "Ketuhanan Yang Maha Esa" pada 18 Agustus 1945 dilandasi oleh semangat...',
+          options: ['Persaingan antar-golongan', 'Persatuan dan keutuhan bangsa yang majemuk', 'Keinginan pemerintah Jepang', 'Penghapusan nilai agama'],
+          answer: 1
+        },
+        {
+          q: 'Berapa jumlah akhir anggota PPKI setelah ditambah 6 orang tokoh atas inisiatif bangsa Indonesia sendiri tanpa sepengetahuan Jepang?',
+          options: ['21 orang', '25 orang', '27 orang', '67 orang'],
+          answer: 2
+        },
+        {
+          q: 'Dalam pidatonya tanggal 1 Juni 1945, Ir. Soekarno menyebutkan bahwa istilah "Pancasila" diperolehnya atas petunjuk seorang...',
+          options: ['Perwira Jepang', 'Ahli bahasa', 'Diplomat Belanda', 'Wartawan asing'],
+          answer: 1
+        }
+      ],
+
+      // BABAK 4: WHO AM I? (Tebak Tokoh dengan Petunjuk Bertahap)
+      whoAmI: [
+        {
+          clues: [
+            'Petunjuk 1: Aku lahir di Purworejo pada 22 Januari 1903 dan menempuh pendidikan hukum di Leiden, Belanda.',
+            'Petunjuk 2: Dalam sidang pertama BPUPKI, aku menyampaikan pidato pada tanggal 31 Mei 1945.',
+            'Petunjuk 3: Aku dikenal sebagai penggagas teori "Negara Integralistik" dan mengusulkan asas Persatuan serta Kekeluargaan.'
+          ],
+          options: ['Prof. Dr. Soepomo', 'Mr. Muhammad Yamin', 'dr. Radjiman Wedyodiningrat', 'Mr. A.A. Maramis'],
+          answer: 0
+        },
+        {
+          clues: [
+            'Petunjuk 1: Aku adalah seorang dokter lulusan STOVIA yang berasal dari Yogyakarta.',
+            'Petunjuk 2: Aku dipercaya memimpin lembaga bentukan Jepang yang bernama Dokuritsu Junbi Cosakai.',
+            'Petunjuk 3: Pada pembukaan sidang 29 Mei 1945, akulah yang melontarkan pertanyaan pokok: "Apa dasar negara Indonesia yang akan kita bentuk?"'
+          ],
+          options: ['R.P. Soeroso', 'dr. K.R.T. Radjiman Wedyodiningrat', 'Abikoesno Tjokrosoejoso', 'Drs. Mohammad Hatta'],
+          answer: 1
+        },
+        {
+          clues: [
+            'Petunjuk 1: Aku lahir di Bukittinggi, Sumatera Barat, pada 12 Agustus 1902 dan dikenal sebagai Bapak Koperasi Indonesia.',
+            'Petunjuk 2: Aku menjabat sebagai Wakil Ketua PPKI sekaligus anggota Panitia Sembilan.',
+            'Petunjuk 3: Pada pagi hari 18 Agustus 1945, akulah yang memprakarsai musyawarah dengan tokoh-tokoh Islam demi menyepakati perubahan sila pertama menjadi "Ketuhanan Yang Maha Esa".'
+          ],
+          options: ['Ir. Soekarno', 'H. Agus Salim', 'Drs. Mohammad Hatta', 'Mr. Achmad Soebardjo'],
+          answer: 2
+        }
+      ],
+
+      // BABAK 5: THE FINAL BATTLE (Studi Kasus HOTS Analisis Sejarah)
+      finalBattle: [
+        {
+          caseStudy: 'STUDI KASUS 1 (KOMPROMI LUHUR 18 AGUSTUS 1945): Menjelang sidang pengesahan UUD 1945 oleh PPKI pada 18 Agustus 1945, datang utusan dari Indonesia bagian timur yang menyampaikan keberatan terhadap tujuh kata dalam sila pertama Piagam Jakarta. Apabila kalimat tersebut tetap dipertahankan, mereka khawatir daerah-daerah di luar Jawa akan memisahkan diri dari Republik Indonesia yang baru saja diproklamasikan sehari sebelumnya.',
+          question: 'Berdasarkan peristiwa sejarah tersebut, analisis tindakan paling tepat yang diambil oleh Drs. Mohammad Hatta dan para tokoh Panitia Sembilan adalah...',
+          options: [
+            'Menunda pengesahan UUD 1945 hingga tahun berikutnya agar tidak terjadi perdebatan.',
+            'Mengadakan lobi dan musyawarah mufakat sebelum sidang dimulai sehingga disepakati perubahan menjadi "Ketuhanan Yang Maha Esa" demi menjaga keutuhan NKRI.',
+            'Memaksakan kehendak suara terbanyak karena Piagam Jakarta sudah ditandatangani pada 22 Juni 1945.',
+            'Menyerahkan keputusan sepenuhnya kepada penguasa militer Jepang di Jakarta.'
+          ],
+          answer: 1
+        },
+        {
+          caseStudy: 'STUDI KASUS 2 (PERBEDAAN BPUPKI DAN PPKI): BPUPKI dibentuk oleh Jepang dengan menyertakan 7 orang anggota berkebangsaan Jepang di dalamnya. Sebaliknya, ketika PPKI dibentuk pada 7 Agustus 1945, Ir. Soekarno secara diam-diam menambah 6 anggota baru dari berbagai golongan dan daerah tanpa izin pemerintah Jepang.',
+          question: 'Makna strategis dari tindakan Ir. Soekarno menambah 6 anggota PPKI tanpa sepengetahuan Jepang adalah...',
+          options: [
+            'Membuktikan bahwa PPKI bukan lagi alat buatan Jepang, melainkan badan perjuangan murni milik bangsa Indonesia sendiri.',
+            'Untuk mempercepat penyerahan kekuasaan Indonesia kembali kepada pihak Sekutu.',
+            'Agar jumlah anggota PPKI sama persis dengan jumlah anggota BPUPKI.',
+            'Sebagai bentuk penolakan terhadap hasil sidang pertama BPUPKI.'
+          ],
+          answer: 0
+        },
+        {
+          caseStudy: 'STUDI KASUS 3 (SINTESIS GAGASAN PENDIRI BANGSA): Dalam sidang pertama BPUPKI, Muhammad Yamin, Soepomo, dan Soekarno masing-masing menyampaikan lima butir gagasan dasar negara dengan redaksi kata yang berbeda-beda, namun seluruhnya berujung pada kesepakatan Pancasila.',
+          question: 'Kesimpulan analitis yang tepat mengenai proses perumusan Pancasila oleh ketiga tokoh tersebut adalah...',
+          options: [
+            'Ketiga tokoh saling bersaing menjatuhkan gagasan satu sama lain demi kepentingan daerah asalnya.',
+            'Perbedaan redaksi merupakan bukti bahwa nilai-nilai Pancasila digali dari akar budaya dan kepribadian bangsa Indonesia yang sama.',
+            'Hanya gagasan tanggal 1 Juni 1945 yang digunakan, sedangkan usulan 29 Mei dan 31 Mei dibuang sepenuhnya.',
+            'Pancasila merupakan hasil terjemahan langsung dari konstitusi negara-negara Eropa.'
+          ],
+          answer: 1
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       4. KODE BACKEND GOOGLE APPS SCRIPT (Code.gs) UNTUK DISALIN GURU
+       ========================================================================== */
+    const GAS_CODE_TEMPLATE = `/**
+ * ============================================================================
+ * CLASH OF CHAMPIONS: SEJARAH LAHIRNYA PANCASILA
+ * Backend Google Apps Script (Code.gs)
+ * Terintegrasi dengan Google Spreadsheet & Google Docs
+ * ============================================================================
+ */
+
+// GANTI DENGAN ID GOOGLE SPREADSHEET ANDA (Lihat pada URL Spreadsheet)
+const SPREADSHEET_ID = 'ISI_DENGAN_ID_SPREADSHEET_ANDA';
+
+function doGet(e) {
+  const action = (e && e.parameter && e.parameter.action) || 'getLeaderboard';
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  ensureSheetsExist(ss);
+
+  if (action === 'getLeaderboard') {
+    const sheet = ss.getSheetByName('LEADERBOARD');
+    const data = sheet.getDataRange().getValues();
+    const rows = data.slice(1).map(r => ({
+      peringkat: r[0],
+      nama: r[1],
+      kelas: r[2],
+      totalPoin: Number(r[3]) || 0
+    }));
+    return jsonResponse({ status: 'success', data: rows });
+  }
+
+  return jsonResponse({ status: 'error', message: 'Aksi tidak dikenali' });
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.tryLock(10000); // Mencegah tabrakan data (race condition) saat siswa submit bersamaan
+
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    ensureSheetsExist(ss);
+
+    // 1. REGISTRASI PESERTA (Cegah duplikasi identitas)
+    if (payload.action === 'register') {
+      const sheet = ss.getSheetByName('PESERTA');
+      const rows = sheet.getDataRange().getValues();
+      const exists = rows.slice(1).some(r =>
+        String(r[1]).toLowerCase() === String(payload.nama).toLowerCase() &&
+        String(r[2]) === String(payload.kelas) &&
+        String(r[3]) === String(payload.absen)
+      );
+      if (exists) {
+        return jsonResponse({ status: 'error', message: 'Peserta dengan Nama, Kelas, dan Absen ini sudah terdaftar!' });
+      }
+      const id = 'COC-' + Utilities.getUuid().slice(0, 6).toUpperCase();
+      sheet.appendRow([id, payload.nama, payload.kelas, payload.absen, new Date()]);
+      updateLeaderboard(ss);
+      return jsonResponse({ status: 'success', id: id });
+    }
+
+    // 2. SIMPAN & VALIDASI SKOR BABAK (Cegah pengiriman ganda per babak)
+    if (payload.action === 'submitStage') {
+      const maxAllowedScore = { 1: 600, 2: 600, 3: 900, 4: 900, 5: 900 };
+      const babak = Number(payload.babak);
+      const skor = Number(payload.skor);
+
+      // Validasi batas wajar skor di sisi backend
+      if (!maxAllowedScore[babak] || skor < 0 || skor > maxAllowedScore[babak] * 2) {
+        return jsonResponse({ status: 'error', message: 'Validasi gagal: Skor tidak valid!' });
+      }
+
+      const sheet = ss.getSheetByName('HASIL_BABAK');
+      const rows = sheet.getDataRange().getValues();
+      const alreadySubmitted = rows.slice(1).some(r =>
+        String(r[0]) === String(payload.idPeserta) && Number(r[2]) === babak
+      );
+
+      if (alreadySubmitted) {
+        return jsonResponse({ status: 'error', message: 'Skor untuk babak ini sudah tercatat!' });
+      }
+
+      sheet.appendRow([
+        payload.idPeserta,
+        payload.nama,
+        babak,
+        skor,
+        payload.waktuPengerjaan + ' detik',
+        'SELESAI'
+      ]);
+
+      updateLeaderboard(ss);
+      return jsonResponse({ status: 'success', message: 'Skor babak berhasil divalidasi & disimpan' });
+    }
+
+    // 3. SIMPAN REFLEKSI PEMBELAJARAN
+    if (payload.action === 'submitRefleksi') {
+      const sheet = ss.getSheetByName('REFLEKSI');
+      sheet.appendRow([payload.nama, payload.kelas, payload.jawaban, new Date()]);
+      return jsonResponse({ status: 'success', message: 'Refleksi tersimpan' });
+    }
+
+    // 4. GENERATE LAPORAN OTOMATIS KE GOOGLE DOCS
+    if (payload.action === 'createDocsReport') {
+      const doc = DocumentApp.create('Laporan Kompetisi Clash of Champions - Pancasila (' + Utilities.formatDate(new Date(), 'GMT+7', 'dd-MM-yyyy') + ')');
+      const body = doc.getBody();
+      body.appendParagraph('LAPORAN HASIL KOMPETISI AKADEMIK').setHeading(DocumentApp.ParagraphHeading.HEADING1);
+      body.appendParagraph('Mata Pelajaran: Pendidikan Pancasila (Kelas VII SMP)\\nMateri: Sejarah Lahirnya Pancasila\\n');
+
+      const lbSheet = ss.getSheetByName('LEADERBOARD');
+      const lbData = lbSheet.getDataRange().getValues();
+      body.appendTable(lbData);
+      doc.saveAndClose();
+
+      return jsonResponse({ status: 'success', docUrl: doc.getUrl() });
+    }
+
+    return jsonResponse({ status: 'error', message: 'Perintah tidak valid' });
+  } catch (err) {
+    return jsonResponse({ status: 'error', message: err.toString() });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function updateLeaderboard(ss) {
+  const pesertaSheet = ss.getSheetByName('PESERTA');
+  const hasilSheet = ss.getSheetByName('HASIL_BABAK');
+  const lbSheet = ss.getSheetByName('LEADERBOARD');
+  const akhirSheet = ss.getSheetByName('HASIL_AKHIR');
+
+  const pesertaRows = pesertaSheet.getDataRange().getValues().slice(1);
+  const hasilRows = hasilSheet.getDataRange().getValues().slice(1);
+
+  const klasemen = pesertaRows.map(p => {
+    const id = p[0];
+    const total = hasilRows
+      .filter(h => h[0] === id)
+      .reduce((acc, cur) => acc + (Number(cur[3]) || 0), 0);
+    return { nama: p[1], kelas: p[2], total: total };
+  });
+
+  klasemen.sort((a, b) => b.total - a.total);
+
+  lbSheet.clearContents();
+  lbSheet.appendRow(['Peringkat', 'Nama', 'Kelas', 'Total Poin']);
+
+  akhirSheet.clearContents();
+  akhirSheet.appendRow(['Nama', 'Kelas', 'Skor Akhir', 'Peringkat', 'Tanggal']);
+
+  const today = Utilities.formatDate(new Date(), 'GMT+7', 'dd/MM/yyyy');
+  klasemen.forEach((item, idx) => {
+    lbSheet.appendRow([idx + 1, item.nama, item.kelas, item.total]);
+    akhirSheet.appendRow([item.nama, item.kelas, item.total, idx + 1, today]);
+  });
+}
+
+function ensureSheetsExist(ss) {
+  const schemas = {
+    'PESERTA': ['ID', 'Nama', 'Kelas', 'Absen', 'Tanggal Bergabung'],
+    'HASIL_BABAK': ['ID Peserta', 'Nama', 'Babak', 'Skor', 'Waktu Pengerjaan', 'Status'],
+    'LEADERBOARD': ['Peringkat', 'Nama', 'Kelas', 'Total Poin'],
+    'HASIL_AKHIR': ['Nama', 'Kelas', 'Skor Akhir', 'Peringkat', 'Tanggal'],
+    'REFLEKSI': ['Nama', 'Kelas', 'Jawaban Refleksi', 'Waktu']
+  };
+
+  Object.keys(schemas).forEach(name => {
+    let sheet = ss.getSheetByName(name);
+    if (!sheet) {
+      sheet = ss.insertSheet(name);
+      sheet.appendRow(schemas[name]);
+    }
+  });
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    /* ==========================================================================
+       5. STATE UTAMA & LOGIKA APLIKASI (SINGLE PAGE APPLICATION)
+       ========================================================================== */
+    const app = {
+      state: {
+        currentView: 'cover',
+        user: null, // { id, nama, kelas, absen, icon, scores: {1:0, 2:0, 3:0, 4:0, 5:0}, completed: [] }
+        participants: [],
+        config: {
+          mode: 'Individu',
+          qtTime: 15,
+          multiplier: 1,
+          gasUrl: ''
+        },
+        selectedAvatarIcon: 'shield',
+        activeMateriId: 1
+      },
+
+      init() {
+        this.loadFromStorage();
+        this.seedDemoParticipantsIfEmpty();
+        this.bindAvatarSelector();
+        this.startCoverCountdown();
+        document.getElementById('gas-source-code').value = GAS_CODE_TEMPLATE;
+        lucide.createIcons();
+
+        // Jika siswa sudah pernah registrasi di sesi ini, arahkan ke dashboard
+        if (this.state.user) {
+          this.navigate('dashboard');
+        }
+      },
+
+      loadFromStorage() {
+        try {
+          const savedUser = localStorage.getItem('coc_pancasila_user');
+          const savedParticipants = localStorage.getItem('coc_pancasila_participants');
+          const savedConfig = localStorage.getItem('coc_pancasila_config');
+          if (savedUser) this.state.user = JSON.parse(savedUser);
+          if (savedParticipants) this.state.participants = JSON.parse(savedParticipants);
+          if (savedConfig) this.state.config = { ...this.state.config, ...JSON.parse(savedConfig) };
+        } catch (e) {
+          console.error('Gagal membaca penyimpanan lokal:', e);
+        }
+      },
+
+      saveToStorage() {
+        try {
+          if (this.state.user) {
+            localStorage.setItem('coc_pancasila_user', JSON.stringify(this.state.user));
+            // Sinkronkan juga ke daftar participants
+            const idx = this.state.participants.findIndex(p => p.id === this.state.user.id);
+            if (idx > -1) {
+              this.state.participants[idx] = { ...this.state.user };
+            } else {
+              this.state.participants.push({ ...this.state.user });
+            }
+          }
+          localStorage.setItem('coc_pancasila_participants', JSON.stringify(this.state.participants));
+          localStorage.setItem('coc_pancasila_config', JSON.stringify(this.state.config));
+        } catch (e) {
+          this.toast('Peringatan: Gagal menyimpan progres lokal.', 'error');
+        }
+      },
+
+      seedDemoParticipantsIfEmpty() {
+        // Peserta pembanding agar arena langsung terasa kompetitif
+        if (this.state.participants.length === 0) {
+          this.state.participants = [
+            { id: 'COC-101', nama: 'Nadia Putri Maharani', kelas: 'VII-A', absen: 14, icon: 'crown', scores: { 1: 480, 2: 500, 3: 720, 4: 600, 5: 600 }, completed: [1, 2, 3, 4, 5] },
+            { id: 'COC-102', nama: 'Bagas Prakoso', kelas: 'VII-B', absen: 5, icon: 'shield', scores: { 1: 420, 2: 400, 3: 640, 4: 500, 5: 300 }, completed: [1, 2, 3, 4, 5] },
+            { id: 'COC-103', nama: 'Siti Aisyah Rahma', kelas: 'VII-A', absen: 22, icon: 'flame', scores: { 1: 360, 2: 500, 3: 550, 4: 400, 5: 0 }, completed: [1, 2, 3, 4] },
+            { id: 'COC-104', nama: 'Dimas Saputra', kelas: 'VII-C', absen: 9, icon: 'compass', scores: { 1: 300, 2: 300, 3: 480, 4: 0, 5: 0 }, completed: [1, 2, 3] }
+          ];
+          this.saveToStorage();
+        }
+      },
+
+      startCoverCountdown() {
+        let sec = 5;
+        const elSec = document.getElementById('cd-sec');
+        const timer = setInterval(() => {
+          if (sec > 0) {
+            sec--;
+            if (elSec) elSec.textContent = String(sec).padStart(2, '0');
+          } else {
+            clearInterval(timer);
+          }
+        }, 1000);
+      },
+
+      startFromCover() {
+        soundEngine.play('click');
+        if (this.state.user) {
+          this.navigate('dashboard');
+        } else {
+          this.navigate('register');
+        }
+      },
+
+      bindAvatarSelector() {
+        const buttons = document.querySelectorAll('.avatar-opt');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            soundEngine.play('click');
+            buttons.forEach(b => {
+              b.classList.remove('border-2', 'border-gold', 'text-gold');
+              b.classList.add('border', 'border-white/15', 'text-slate-300');
+            });
+            btn.classList.remove('border', 'border-white/15', 'text-slate-300');
+            btn.classList.add('border-2', 'border-gold', 'text-gold');
+            this.state.selectedAvatarIcon = btn.getAttribute('data-icon');
+          });
+        });
+      },
+
+      async handleRegister(e) {
+        e.preventDefault();
+        soundEngine.play('click');
+        const nama = document.getElementById('reg-nama').value.trim();
+        const kelas = document.getElementById('reg-kelas').value;
+        const absen = document.getElementById('reg-absen').value.trim();
+
+        if (!nama || !kelas || !absen) {
+          this.toast('Mohon lengkapi Nama, Kelas, dan Nomor Absen!', 'error');
+          return;
+        }
+
+        // Aturan Penting: Cegah duplikasi identitas peserta
+        const duplicate = this.state.participants.find(
+          p => p.nama.toLowerCase() === nama.toLowerCase() && p.kelas === kelas && String(p.absen) === String(absen)
+        );
+        if (duplicate) {
+          this.toast('Identitas ini sudah terdaftar di arena! Memuat sesi peserta...', 'info');
+          this.state.user = duplicate;
+          this.saveToStorage();
+          this.navigate('dashboard');
+          return;
+        }
+
+        const newUser = {
+          id: 'COC-' + Math.floor(100 + Math.random() * 900),
+          nama,
+          kelas,
+          absen,
+          icon: this.state.selectedAvatarIcon,
+          scores: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+          completed: []
+        };
+
+        this.state.user = newUser;
+        this.saveToStorage();
+
+        // Kirim ke Google Apps Script jika URL sudah dikonfigurasi guru
+        if (this.state.config.gasUrl) {
+          this.postToGAS({ action: 'register', ...newUser });
+        }
+
+        soundEngine.play('win');
+        this.toast(`Selamat datang di Arena, ${nama}!`, 'success');
+        this.navigate('dashboard');
+      },
+
+      navigate(viewName) {
+        // Wajib registrasi jika mencoba masuk dashboard/arena/result tanpa identitas
+        if (['dashboard', 'arena', 'result'].includes(viewName) && !this.state.user) {
+          this.toast('Silakan isi identitas peserta terlebih dahulu.', 'info');
+          viewName = 'register';
+        }
+
+        this.state.currentView = viewName;
+        const views = ['cover', 'register', 'dashboard', 'arena', 'leaderboard', 'result', 'materi'];
+        views.forEach(v => {
+          const el = document.getElementById('view-' + v);
+          if (el) el.classList.toggle('hidden', v !== viewName);
+        });
+
+        // Tampilkan Header Global kecuali di Cover & Register
+        const header = document.getElementById('main-header');
+        header.classList.toggle('hidden', viewName === 'cover' || viewName === 'register');
+
+        // Sorot tombol navigasi aktif
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const isMatch = btn.getAttribute('data-nav') === viewName;
+          btn.classList.toggle('bg-neon', isMatch);
+          btn.classList.toggle('text-white', isMatch);
+          btn.classList.toggle('text-slate-300', !isMatch);
+        });
+
+        // Render ulang konten tiap halaman
+        if (viewName === 'dashboard') this.renderDashboard();
+        if (viewName === 'leaderboard') this.renderLeaderboard();
+        if (viewName === 'result') this.renderResult();
+        if (viewName === 'materi') this.renderMateri();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        lucide.createIcons();
+      },
+
+      getTotalPoints(userObj = this.state.user) {
+        if (!userObj || !userObj.scores) return 0;
+        return Object.values(userObj.scores).reduce((a, b) => a + (Number(b) || 0), 0);
+      },
+
+      getSortedLeaderboard() {
+        const list = this.state.participants.map(p => ({
+          ...p,
+          totalPoints: this.getTotalPoints(p)
+        }));
+        return list.sort((a, b) => b.totalPoints - a.totalPoints);
+      },
+
+      renderDashboard() {
+        const u = this.state.user;
+        if (!u) return;
+
+        // Inisial Avatar Tanpa Wajah
+        const parts = u.nama.split(' ').filter(Boolean);
+        const initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : u.nama.slice(0, 2).toUpperCase();
+        document.getElementById('dash-initials').textContent = initials;
+        document.getElementById('dash-nama').textContent = u.nama;
+        document.getElementById('dash-meta').textContent = `Kelas ${u.kelas} • Absen ${u.absen} • ID: #${u.id}`;
+        document.getElementById('dash-mode-badge').textContent = `Mode: ${this.state.config.mode}`;
+
+        const totalPts = this.getTotalPoints(u);
+        document.getElementById('dash-total-points').textContent = totalPts;
+        document.getElementById('header-points').textContent = totalPts;
+
+        // Hitung Peringkat
+        const sorted = this.getSortedLeaderboard();
+        const rank = sorted.findIndex(item => item.id === u.id) + 1;
+        document.getElementById('dash-rank').textContent = rank > 0 ? `#${rank}` : '#-';
+
+        // Progres Babak
+        const doneCount = u.completed.length;
+        document.getElementById('dash-progress-text').textContent = `${doneCount} / 5 Babak`;
+        document.getElementById('dash-progress-bar').style.width = `${(doneCount / 5) * 100}%`;
+        document.getElementById('dash-status-badge').textContent = doneCount === 5 ? 'Tuntas (Champion)' : 'Bertanding';
+
+        // Render 5 Kartu Babak
+        const stagesMeta = [
+          { num: 1, title: 'MEMORY WAR', subtitle: 'Cocokkan Tokoh & Peristiwa', icon: 'brain', maxPts: 600, desc: 'Uji daya ingatmu mencocokkan tokoh perumus Pancasila dan tanggal bersejarah.' },
+          { num: 2, title: 'THE TIMELINE', subtitle: 'Susun Kronologi Sejarah', icon: 'git-commit', maxPts: 600, desc: 'Urutkan peristiwa pembentukan BPUPKI hingga pengesahan Pancasila 18 Agustus 1945.' },
+          { num: 3, title: 'QUICK THINKING', subtitle: 'Kuis Kilat 15 Detik', icon: 'zap', maxPts: 900, desc: 'Jawab cepat pertanyaan seputar sidang BPUPKI & PPKI. Kecepatan menentukan bonus!' },
+          { num: 4, title: 'WHO AM I?', subtitle: 'Tebak Tokoh Pendiri Bangsa', icon: 'search', maxPts: 900, desc: 'Identifikasi tokoh perumus dasar negara dari petunjuk bertahap.' },
+          { num: 5, title: 'THE FINAL BATTLE', subtitle: 'Analisis Studi Kasus HOTS', icon: 'crown', maxPts: 900, desc: 'Tantangan tertinggi menganalisis dinamika Piagam Jakarta & konsensus kebangsaan.' }
+        ];
+
+        const grid = document.getElementById('stages-grid');
+        grid.innerHTML = stagesMeta.map(st => {
+          const isDone = u.completed.includes(st.num);
+          const stageScore = u.scores[st.num] || 0;
+          return `
+            <div class="arena-card rounded-2xl p-6 flex flex-col justify-between ${isDone ? 'border-emerald-500/40' : ''}">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-navy border border-neon/40 text-[11px] font-display font-bold text-neon">BABAK ${st.num}</span>
+                  ${isDone
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-[11px] font-bold flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> ${stageScore} PTS</span>`
+                    : `<span class="text-[11px] text-gold font-semibold">Maks ${st.maxPts} PTS</span>`
+                  }
+                </div>
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="w-10 h-10 rounded-xl bg-neon/15 border border-neon/30 flex items-center justify-center text-gold shrink-0">
+                    <i data-lucide="${st.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-display font-extrabold text-base text-white">${st.title}</h4>
+                    <p class="text-xs text-blue-200">${st.subtitle}</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">${st.desc}</p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-white/10">
+                ${isDone
+                  ? `<button disabled class="w-full py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-display font-bold text-xs cursor-not-allowed">
+                       Babak Selesai (Terkunci)
+                     </button>`
+                  : `<button onclick="arena.startStage(${st.num})" class="w-full py-3 rounded-xl bg-gradient-to-r from-neon to-blue-600 hover:from-blue-500 hover:to-neon text-white font-display font-bold text-xs tracking-wide shadow transition flex items-center justify-center gap-2">
+                       <span>MASUK ARENA BABAK ${st.num}</span>
+                       <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                     </button>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
+        lucide.createIcons();
+      },
+
+      renderLeaderboard() {
+        const filterKelas = document.getElementById('lb-filter-kelas').value;
+        let list = this.getSortedLeaderboard();
+        if (filterKelas !== 'ALL') {
+          list = list.filter(p => p.kelas === filterKelas);
+        }
+
+        const tbody = document.getElementById('leaderboard-tbody');
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Belum ada peserta pada kelas ini.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = list.map((p, index) => {
+          const rank = index + 1;
+          const isMe = this.state.user && p.id === this.state.user.id;
+          let rankBadge = `<span class="font-display font-bold text-slate-300">#${rank}</span>`;
+          if (rank === 1) rankBadge = `<span class="px-2.5 py-1 rounded-lg bg-gold/20 border border-gold text-gold font-display font-black text-xs">🥇 #1</span>`;
+          if (rank === 2) rankBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-300/20 border border-slate-300 text-slate-200 font-display font-black text-xs">🥈 #2</span>`;
+          if (rank === 3) rankBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-700/30 border border-amber-500 text-amber-300 font-display font-black text-xs">🥉 #3</span>`;
+
+          return `
+            <tr class="${isMe ? 'bg-neon/15' : 'hover:bg-white/5'} transition">
+              <td class="py-3.5 px-4">${rankBadge}</td>
+              <td class="py-3.5 px-4">
+                <div class="font-semibold text-white flex items-center gap-2">
+                  <span>${p.nama}</span>
+                  ${isMe ? '<span class="px-2 py-0.5 rounded bg-neon text-[10px] font-bold">KAMU</span>' : ''}
+                </div>
+              </td>
+              <td class="py-3.5 px-4 text-slate-300 text-xs">${p.kelas}</td>
+              <td class="py-3.5 px-4">
+                <div class="flex items-center gap-1">
+                  ${[1, 2, 3, 4, 5].map(b => `
+                    <span class="w-5 h-5 rounded text-[10px] font-bold flex items-center justify-center ${p.completed && p.completed.includes(b) ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50' : 'bg-navy text-slate-500 border border-white/10'}">${b}</span>
+                  `).join('')}
+                </div>
+              </td>
+              <td class="py-3.5 px-4 text-right font-display font-extrabold text-gold">${p.totalPoints} PTS</td>
+            </tr>
+          `;
+        }).join('');
+      },
+
+      renderResult() {
+        const sorted = this.getSortedLeaderboard();
+        const top3 = [sorted[1], sorted[0], sorted[2]]; // Urutan visual podium: Juara 2, Juara 1, Juara 3
+        const podiumMeta = [
+          { rank: 2, height: 'h-32', color: 'border-slate-300', label: 'JUARA 2', badge: '🥈' },
+          { rank: 1, height: 'h-44', color: 'border-gold gold-border', label: 'GRAND CHAMPION', badge: '🏆' },
+          { rank: 3, height: 'h-24', color: 'border-amber-600', label: 'JUARA 3', badge: '🥉' }
+        ];
+
+        const podiumContainer = document.getElementById('podium-container');
+        podiumContainer.innerHTML = top3.map((person, idx) => {
+          const meta = podiumMeta[idx];
+          if (!person) return `<div class="hidden md:block"></div>`;
+          return `
+            <div class="flex flex-col items-center">
+              <div class="mb-3 text-center">
+                <span class="text-2xl block mb-1">${meta.badge}</span>
+                <p class="font-display font-bold text-sm text-white line-clamp-1">${person.nama}</p>
+                <span class="text-[11px] text-slate-400">${person.kelas}</span>
+              </div>
+              <div class="w-full ${meta.height} rounded-t-2xl bg-gradient-to-t from-navy to-surface border-t-4 ${meta.color} p-4 flex flex-col items-center justify-center shadow-xl">
+                <span class="text-[10px] font-bold tracking-widest text-gold uppercase">${meta.label}</span>
+                <span class="font-display font-black text-xl sm:text-2xl text-white mt-1">${person.totalPoints}</span>
+                <span class="text-[10px] text-slate-400">POIN</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Rincian skor & sertifikat user aktif
+        const u = this.state.user;
+        if (!u) return;
+        const total = this.getTotalPoints(u);
+        const stageNames = ['Babak 1: Memory War', 'Babak 2: The Timeline', 'Babak 3: Quick Thinking', 'Babak 4: Who Am I?', 'Babak 5: The Final Battle'];
+
+        document.getElementById('result-breakdown').innerHTML = [1, 2, 3, 4, 5].map((num, i) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-navy/80 border border-white/10">
+            <span class="text-slate-200 font-medium">${stageNames[i]}</span>
+            <span class="font-display font-bold ${u.scores[num] > 0 ? 'text-gold' : 'text-slate-500'}">${u.scores[num] || 0} PTS</span>
+          </div>
+        `).join('');
+
+        document.getElementById('cert-nama').textContent = u.nama;
+        document.getElementById('cert-kelas').textContent = `Kelas ${u.kelas} • Nomor Absen ${u.absen}`;
+        document.getElementById('cert-score').textContent = `${total} POIN`;
+        document.getElementById('cert-title-badge').textContent = total >= 2500 ? 'PANCASILA GRAND CHAMPION' : (total >= 1500 ? 'PANCASILA HONORABLE SCHOLAR' : 'PANCASILA CHALLENGER');
+        document.getElementById('cert-date').textContent = 'Diterbitkan: ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        if (u.completed.length >= 3) {
+          triggerConfetti();
+        }
+      },
+
+      renderMateri() {
+        const navList = document.getElementById('materi-nav-list');
+        navList.innerHTML = MATERI_DATA.map(m => {
+          const active = m.id === this.state.activeMateriId;
+          return `
+            <button onclick="app.selectMateri(${m.id})" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${active ? 'bg-neon/20 border-neon text-white shadow-md' : 'bg-surface/70 border-white/10 text-slate-300 hover:bg-surface'}">
+              <span class="w-6 h-6 rounded-lg ${active ? 'bg-gold text-navy' : 'bg-navy text-neon'} font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${m.id}</span>
+              <div class="min-w-0">
+                <span class="text-[10px] font-semibold text-gold block">${m.date}</span>
+                <span class="text-xs font-bold block truncate">${m.title.replace(/^\d+\.\s*/, '')}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        const current = MATERI_DATA.find(m => m.id === this.state.activeMateriId) || MATERI_DATA[0];
+        const detailCard = document.getElementById('materi-detail-card');
+        detailCard.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <span class="px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-bold">${current.date}</span>
+            <span class="text-xs text-slate-400">Topik ${current.id} dari 11</span>
+          </div>
+
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white">${current.title}</h3>
+          
+          <!-- Ilustrasi Sejarah SVG Tematik -->
+          <div class="rounded-2xl bg-gradient-to-r from-navy via-[#17284e] to-navy border border-neon/30 p-5 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0 text-gold">
+              <i data-lucide="landmark" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-neon font-bold">Arsip Visual Sejarah</span>
+              <p class="font-display font-bold text-sm text-white">${current.illustrationLabel}</p>
+              <p class="text-xs text-slate-300 mt-0.5">${current.summary}</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-200 leading-relaxed">${current.content}</p>
+
+          <div class="bg-navy/80 rounded-2xl p-4 border border-white/10">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-gold mb-2.5">Poin Kunci Wajib Ingat:</h4>
+            <ul class="space-y-2 text-xs text-slate-200">
+              ${current.keyPoints.map(kp => `
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                  <span>${kp}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <!-- Navigasi Materi Sebelumnya / Selanjutnya -->
+          <div class="pt-3 flex items-center justify-between gap-3">
+            <button onclick="app.selectMateri(${Math.max(1, current.id - 1)})" ${current.id === 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-navy border border-white/15 text-xs font-semibold text-slate-300 disabled:opacity-40 hover:bg-white/5 transition">
+              ← Sebelumnya
+            </button>
+            <button onclick="app.selectMateri(${Math.min(11, current.id + 1)})" ${current.id === 11 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-neon text-white text-xs font-bold disabled:opacity-40 hover:bg-blue-600 transition">
+              Materi Berikutnya →
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+      },
+
+      selectMateri(id) {
+        soundEngine.play('click');
+        this.state.activeMateriId = id;
+        this.renderMateri();
+      },
+
+      submitRefleksi() {
+        const text = document.getElementById('refleksi-input').value.trim();
+        if (!text) {
+          this.toast('Tuliskan refleksi belajarmu terlebih dahulu.', 'error');
+          return;
+        }
+        soundEngine.play('correct');
+        if (this.state.config.gasUrl && this.state.user) {
+          this.postToGAS({
+            action: 'submitRefleksi',
+            nama: this.state.user.nama,
+            kelas: this.state.user.kelas,
+            jawaban: text
+          });
+        }
+        document.getElementById('refleksi-input').value = '';
+        this.toast('Refleksi nilai Pancasila berhasil dikirim ke guru!', 'success');
+      },
+
+      async postToGAS(payload) {
+        if (!this.state.config.gasUrl) return;
+        try {
+          await fetch(this.state.config.gasUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          this.toast('Gagal menyinkronkan ke Google Spreadsheet. Data tetap aman tersimpan lokal.', 'error');
+        }
+      },
+
+      async syncFromGAS() {
+        soundEngine.play('click');
+        if (!this.state.config.gasUrl) {
+          this.renderLeaderboard();
+          this.toast('Klasemen lokal diperbarui.', 'info');
+          return;
+        }
+        try {
+          const res = await fetch(`${this.state.config.gasUrl}?action=getLeaderboard`);
+          const json = await res.json();
+          if (json.status === 'success' && Array.isArray(json.data)) {
+            this.toast('Data klasemen berhasil disinkronkan dari Google Spreadsheet!', 'success');
+          }
+        } catch (e) {
+          this.toast('Gagal mengambil data dari Spreadsheet.', 'error');
+        }
+        this.renderLeaderboard();
+      },
+
+      toggleGuideModal(show) {
+        soundEngine.play('click');
+        document.getElementById('modal-guide').classList.toggle('hidden', !show);
+      },
+
+      openTeacherModal() {
+        soundEngine.play('click');
+        document.getElementById('modal-teacher').classList.remove('hidden');
+      },
+
+      closeTeacherModal() {
+        document.getElementById('modal-teacher').classList.add('hidden');
+      },
+
+      verifyTeacherPin() {
+        const pin = document.getElementById('teacher-pin-input').value;
+        if (pin === '1945') {
+          soundEngine.play('correct');
+          document.getElementById('teacher-login-box').classList.add('hidden');
+          document.getElementById('teacher-panel-content').classList.remove('hidden');
+          teacher.renderMonitor();
+          lucide.createIcons();
+        } else {
+          soundEngine.play('wrong');
+          this.toast('PIN Guru salah! Gunakan PIN default: 1945', 'error');
+        }
+      },
+
+      popScore(points) {
+        if (points <= 0) return;
+        const container = document.getElementById('score-pop-container');
+        const el = document.createElement('div');
+        el.className = 'score-pop font-display font-black text-3xl sm:text-4xl text-gold drop-shadow-[0_4px_12px_rgba(245,199,94,0.8)]';
+        el.textContent = `+${points} PTS!`;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+      },
+
+      toast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const colors = {
+          success: 'border-emerald-500 bg-emerald-950/90 text-emerald-200',
+          error: 'border-rose-500 bg-rose-950/90 text-rose-200',
+          info: 'border-neon bg-surface/95 text-blue-100'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto p-3.5 rounded-xl border ${colors[type] || colors.info} shadow-xl text-xs font-medium flex items-center justify-between gap-2 backdrop-blur-md transition-all`;
+        el.innerHTML = `<span>${message}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 300);
+        }, 3400);
+      }
+    };
+
+    /* ==========================================================================
+       6. ENGINE ARENA PERTANDINGAN (5 BABAK LENGKAP & TERVALIDASI)
+       ========================================================================== */
+    const arena = {
+      activeStage: null,
+      timerInterval: null,
+      timeLeft: 0,
+      startTime: 0,
+      stageScore: 0,
+
+      startStage(stageNum) {
+        if (app.state.user.completed.includes(stageNum)) {
+          app.toast('Kamu sudah menyelesaikan babak ini!', 'info');
+          return;
+        }
+        soundEngine.play('click');
+        this.activeStage = stageNum;
+        this.stageScore = 0;
+        this.startTime = Date.now();
+        this.clearTimer();
+        app.navigate('arena');
+        this.updateLiveScore(0);
+
+        if (stageNum === 1) this.initStage1_MemoryWar();
+        if (stageNum === 2) this.initStage2_Timeline();
+        if (stageNum === 3) this.initStage3_QuickThinking();
+        if (stageNum === 4) this.initStage4_WhoAmI();
+        if (stageNum === 5) this.initStage5_FinalBattle();
+      },
+
+      exitStage() {
+        this.clearTimer();
+        app.navigate('dashboard');
+      },
+
+      clearTimer() {
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+          this.timerInterval = null;
+        }
+      },
+
+      startCountdown(seconds, onTick, onExpire) {
+        this.clearTimer();
+        this.timeLeft = seconds;
+        this.renderTimerText();
+        this.timerInterval = setInterval(() => {
+          this.timeLeft--;
+          this.renderTimerText();
+          if (onTick) onTick(this.timeLeft);
+          if (this.timeLeft <= 0) {
+            this.clearTimer();
+            if (onExpire) onExpire();
+          }
+        }, 1000);
+      },
+
+      renderTimerText() {
+        const m = Math.floor(Math.max(0, this.timeLeft) / 60);
+        const s = Math.max(0, this.timeLeft) % 60;
+        const el = document.getElementById('arena-timer');
+        if (el) {
+          el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          el.classList.toggle('text-rose-400', this.timeLeft <= 10);
+          el.classList.toggle('text-neon', this.timeLeft > 10);
+        }
+      },
+
+      updateLiveScore(pts) {
+        this.stageScore = Math.max(0, Math.round(pts));
+        const el = document.getElementById('arena-live-score');
+        if (el) el.textContent = this.stageScore;
+      },
+
+      finishStage(summaryHtml = '') {
+        this.clearTimer();
+        const mult = Number(app.state.config.multiplier) || 1;
+        const finalScore = Math.round(this.stageScore * mult);
+        const durationSec = Math.max(1, Math.round((Date.now() - this.startTime) / 1000));
+
+        // Simpan skor tervalidasi (Anti pengiriman ganda)
+        if (!app.state.user.completed.includes(this.activeStage)) {
+          app.state.user.scores[this.activeStage] = finalScore;
+          app.state.user.completed.push(this.activeStage);
+          app.saveToStorage();
+
+          if (app.state.config.gasUrl) {
+            app.postToGAS({
+              action: 'submitStage',
+              idPeserta: app.state.user.id,
+              nama: app.state.user.nama,
+              babak: this.activeStage,
+              skor: finalScore,
+              waktuPengerjaan: durationSec
+            });
+          }
+        }
+
+        soundEngine.play('win');
+        app.popScore(finalScore);
+
+        const body = document.getElementById('arena-stage-body');
+        body.innerHTML = `
+          <div class="text-center max-w-xl mx-auto py-6 space-y-5">
+            <div class="w-20 h-20 rounded-3xl bg-gold/20 border-2 border-gold flex items-center justify-center mx-auto text-gold animate-bounce">
+              <i data-lucide="trophy" class="w-10 h-10"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">BABAK ${this.activeStage} SELESAI!</span>
+              <h3 class="font-display font-black text-2xl sm:text-3xl text-white mt-1">Skor Tervalidasi: ${finalScore} PTS</h3>
+              <p class="text-xs text-slate-400 mt-1">Waktu pengerjaan: ${durationSec} detik</p>
+            </div>
+            ${summaryHtml ? `<div class="text-left bg-navy/90 p-4 rounded-2xl border border-white/10 text-xs text-slate-200 space-y-2">${summaryHtml}</div>` : ''}
+            <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+              <button onclick="app.navigate('dashboard')" class="px-6 py-3.5 rounded-xl bg-neon hover:bg-blue-600 text-white font-display font-bold text-xs tracking-wide">
+                Lanjut ke Dashboard Arena
+              </button>
+              <button onclick="app.navigate('leaderboard')" class="px-6 py-3.5 rounded-xl bg-surface border border-gold/40 text-gold font-display font-bold text-xs">
+                Cek Klasemen
+              </button>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+      },
+
+      /* ------------------------------------------------------------------------
+         BABAK 1: MEMORY WAR (Mencocokkan Kartu Tokoh/Peran & Tanggal/Peristiwa)
+         ------------------------------------------------------------------------ */
+      initStage1_MemoryWar() {
+        document.getElementById('arena-stage-tag').textContent = 'BABAK 1 • DAYA INGAT';
+        document.getElementById('arena-stage-title').textContent = 'MEMORY WAR: TOKOH & PERISTIWA';
+
+        const cards = [...GAME_DATA.memoryPairs]
+          .map((item, idx) => ({ ...item, uid: idx }))
+          .sort(() => Math.random() - 0.5);
+
+        let flipped = [];
+        let matchedPairs = 0;
+        let locked = false;
+
+        const body = document.getElementById('arena-stage-body');
+        body.innerHTML = `
+          <div class="mb-4 flex items-center justify-between text-xs text-slate-300">
+            <span>Buka 2 kartu untuk mencocokkan pasangan <strong>Tokoh ↔ Peran</strong> atau <strong>Tanggal ↔ Peristiwa</strong>.</span>
+            <span id="m1-pairs" class="font-bold text-gold">0 / 6 Pasang</span>
+          </div>
+          <div id="memory-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            ${cards.map(c => `
+              <div class="flip-card perspective-1000 h-28 sm:h-32 cursor-pointer" data-uid="${c.uid}" data-pair="${c.pairId}">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front flex-col gap-1.5">
+                    <i data-lucide="shield" class="w-6 h-6 text-neon/70"></i>
+                    <span class="text-[10px] font-bold tracking-widest text-slate-400">PANCASILA</span>
+                  </div>
+                  <div class="flip-card-back flex-col gap-1">
+                    <span class="text-[10px] uppercase tracking-wider text-gold font-bold">${c.type}</span>
+                    <p class="text-xs sm:text-sm font-semibold text-white leading-snug">${c.text}</p>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        lucide.createIcons();
+
+        this.startCountdown(90, null, () => {
+          app.toast('Waktu Memory War habis!', 'info');
+          this.finishStage('<p class="text-gold font-bold">Waktu habis! Poin dihitung dari pasangan kartu yang berhasil ditemukan.</p>');
+        });
+
+        document.querySelectorAll('.flip-card').forEach(cardEl => {
+          cardEl.addEventListener('click', () => {
+            if (locked || cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
+            soundEngine.play('click');
+            cardEl.classList.add('flipped');
+            flipped.push(cardEl);
+
+            if (flipped.length === 2) {
+              locked = true;
+              const [c1, c2] = flipped;
+              if (c1.dataset.pair === c2.dataset.pair) {
+                soundEngine.play('correct');
+                c1.classList.add('matched');
+                c2.classList.add('matched');
+                matchedPairs++;
+                this.updateLiveScore(matchedPairs * 100);
+                app.popScore(100);
+                document.getElementById('m1-pairs').textContent = `${matchedPairs} / 6 Pasang`;
+                flipped = [];
+                locked = false;
+
+                if (matchedPairs === 6) {
+                  const timeBonus = Math.min(100, this.timeLeft * 2);
+                  this.updateLiveScore(this.stageScore + timeBonus);
+                  setTimeout(() => {
+                    this.finishStage(`<p class="text-emerald-300 font-bold">Luar biasa! Seluruh 6 pasangan sejarah cocok dengan bonus kecepatan +${timeBonus} PTS.</p>`);
+                  }, 500);
+                }
+              } else {
+                soundEngine.play('wrong');
+                setTimeout(() => {
+                  c1.classList.remove('flipped');
+                  c2.classList.remove('flipped');
+                  flipped = [];
+                  locked = false;
+                }, 850);
+              }
+            }
+          });
+        });
+      },
+
+      /* ------------------------------------------------------------------------
+         BABAK 2: THE TIMELINE (Drag & Drop + Tombol Urut Kronologis)
+         ------------------------------------------------------------------------ */
+      initStage2_Timeline() {
+        document.getElementById('arena-stage-tag').textContent = 'BABAK 2 • KRONOLOGI SEJARAH';
+        document.getElementById('arena-stage-title').textContent = 'THE TIMELINE: URUTAN PERISTIWA';
+
+        // Acak urutan awal (pastikan tidak langsung terurut sempurna)
+        let items = [...GAME_DATA.timelineEvents].sort(() => Math.random() - 0.5);
+        if (items.every((it, idx) => it.order === idx + 1)) {
+          items.reverse();
+        }
+
+        const renderList = () => {
+          const container = document.getElementById('timeline-drop-list');
+          container.innerHTML = items.map((item, idx) => `
+            <div draggable="true" data-index="${idx}" class="draggable-item p-3.5 sm:p-4 rounded-2xl bg-navy/90 border border-white/15 hover:border-neon flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-neon/20 border border-neon/40 font-display font-bold text-xs text-neon flex items-center justify-center shrink-0">${idx + 1}</span>
+                <div>
+                  <span class="text-[11px] font-bold text-gold block">Peristiwa Sejarah</span>
+                  <p class="text-xs sm:text-sm text-white font-medium">${item.event}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="arena.moveTimelineItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg bg-surface text-slate-300 hover:text-white disabled:opacity-30" title="Naikkan">
+                  <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                </button>
+                <button type="button" onclick="arena.moveTimelineItem(${idx}, 1)" ${idx === items.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg bg-surface text-slate-300 hover:text-white disabled:opacity-30" title="Turunkan">
+                  <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+          lucide.createIcons();
+
+          // Bind HTML5 Drag and Drop
+          let dragStartIndex = null;
+          container.querySelectorAll('.draggable-item').forEach(el => {
+            el.addEventListener('dragstart', () => {
+              dragStartIndex = Number(el.dataset.index);
+              el.classList.add('dragging');
+            });
+            el.addEventListener('dragend', () => el.classList.remove('dragging'));
+            el.addEventListener('dragover', e => e.preventDefault());
+            el.addEventListener('drop', () => {
+              const dropIndex = Number(el.dataset.index);
+              if (dragStartIndex !== null && dragStartIndex !== dropIndex) {
+                const moved = items.splice(dragStartIndex, 1)[0];
+                items.splice(dropIndex, 0, moved);
+                soundEngine.play('click');
+                renderList();
+              }
+            });
+          });
+        };
+
+        this.moveTimelineItem = (idx, dir) => {
+          const target = idx + dir;
+          if (target < 0 || target >= items.length) return;
+          const temp = items[idx];
+          items[idx] = items[target];
+          items[target] = temp;
+          soundEngine.play('click');
+          renderList();
+        };
+
+        const evaluateTimeline = () => {
+          let correctCount = 0;
+          items.forEach((it, idx) => {
+            if (it.order === idx + 1) correctCount++;
+          });
+          this.updateLiveScore(correctCount * 100);
+          const pembahasan = `
+            <p class="font-bold text-gold mb-2">Urutan Kronologis yang Benar (${correctCount}/6 Posisi Tepat):</p>
+            <ol class="list-decimal pl-4 space-y-1 text-slate-200">
+              ${GAME_DATA.timelineEvents.map(ev => `<li><strong class="text-neon">${ev.date}:</strong> ${ev.event}</li>`).join('')}
+            </ol>
+          `;
+          this.finishStage(pembahasan);
+        };
+
+        const body = document.getElementById('arena-stage-body');
+        body.innerHTML = `
+          <div class="mb-4 text-xs text-slate-300">
+            Susun peristiwa berikut dari yang <strong>paling awal (atas)</strong> hingga <strong>paling akhir (bawah)</strong> dengan menggeser kartu (drag & drop) atau menekan panah atas/bawah.
+          </div>
+          <div id="timeline-drop-list" class="space-y-2.5"></div>
+          <div class="mt-6 flex justify-end">
+            <button id="btn-submit-timeline" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-navy font-display font-bold text-xs sm:text-sm shadow-lg">
+              Kunci Urutan & Lihat Pembahasan
+            </button>
+          </div>
+        `;
+        renderList();
+        document.getElementById('btn-submit-timeline').onclick = evaluateTimeline;
+
+        this.startCountdown(90, null, () => {
+          app.toast('Waktu menyusun timeline habis!', 'info');
+          evaluateTimeline();
+        });
+      },
+
+      /* ------------------------------------------------------------------------
+         BABAK 3: QUICK THINKING (Pilihan Ganda Cepat 15 Detik per Soal)
+         ------------------------------------------------------------------------ */
+      initStage3_QuickThinking() {
+        document.getElementById('arena-stage-tag').textContent = 'BABAK 3 • KECEPATAN & KETEPATAN';
+        document.getElementById('arena-stage-title').textContent = 'QUICK THINKING: KUIS KILAT';
+
+        const questions = GAME_DATA.quickQuestions;
+        let qIndex = 0;
+        let answeredCurrent = false;
+        const secPerQ = Number(app.state.config.qtTime) || 15;
+
+        const renderQuestion = () => {
+          if (qIndex >= questions.length) {
+            this.finishStage(`<p class="text-emerald-300 font-bold">Kamu menyelesaikan seluruh ${questions.length} soal kilat sejarah Pancasila!</p>`);
+            return;
+          }
+          answeredCurrent = false;
+          const qObj = questions[qIndex];
+          const body = document.getElementById('arena-stage-body');
+          body.innerHTML = `
+            <div class="max-w-2xl mx-auto space-y-5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-gold">PERTANYAAN ${qIndex + 1} DARI ${questions.length}</span>
+                <span class="text-slate-400">Bonus kecepatan aktif!</span>
+              </div>
+              <div class="w-full h-2 bg-navy rounded-full overflow-hidden">
+                <div class="h-full bg-neon transition-all" style="width: ${((qIndex + 1) / questions.length) * 100}%"></div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-navy/90 border border-white/10">
+                <p class="font-display font-bold text-base sm:text-lg text-white leading-relaxed">${qObj.q}</p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3" id="qt-options">
+                ${qObj.options.map((opt, i) => `
+                  <button type="button" data-idx="${i}" class="qt-opt-btn w-full text-left p-4 rounded-xl bg-surface hover:bg-neon/20 border border-white/15 hover:border-neon transition flex items-center gap-3 text-xs sm:text-sm font-medium text-white">
+                    <span class="w-7 h-7 rounded-lg bg-navy border border-white/15 flex items-center justify-center font-display font-bold text-gold shrink-0">${['A', 'B', 'C', 'D'][i]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+
+          this.startCountdown(secPerQ, null, () => {
+            if (!answeredCurrent) {
+              soundEngine.play('wrong');
+              app.toast('Waktu soal habis!', 'error');
+              qIndex++;
+              renderQuestion();
+            }
+          });
+
+          document.querySelectorAll('.qt-opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (answeredCurrent) return;
+              answeredCurrent = true;
+              this.clearTimer();
+              const chosen = Number(btn.dataset.idx);
+              const isCorrect = chosen === qObj.answer;
+
+              if (isCorrect) {
+                soundEngine.play('correct');
+                btn.classList.remove('bg-surface', 'border-white/15');
+                btn.classList.add('bg-emerald-600/30', 'border-emerald-400');
+                const earned = 100 + (this.timeLeft * 3);
+                this.updateLiveScore(this.stageScore + earned);
+                app.popScore(earned);
+              } else {
+                soundEngine.play('wrong');
+                btn.classList.remove('bg-surface', 'border-white/15');
+                btn.classList.add('bg-rose-600/30', 'border-rose-400');
+              }
+
+              setTimeout(() => {
+                qIndex++;
+                renderQuestion();
+              }, 850);
+            });
+          });
+        };
+
+        renderQuestion();
+      },
+
+      /* ------------------------------------------------------------------------
+         BABAK 4: WHO AM I? (Tebak Tokoh dengan Petunjuk Bertahap)
+         ------------------------------------------------------------------------ */
+      initStage4_WhoAmI() {
+        document.getElementById('arena-stage-tag').textContent = 'BABAK 4 • DEDUKSI TOKOH';
+        document.getElementById('arena-stage-title').textContent = 'WHO AM I? TEBAK PENDIRI BANGSA';
+
+        const riddles = GAME_DATA.whoAmI;
+        let idx = 0;
+        let cluesOpened = 1;
+
+        this.startCountdown(120, null, () => {
+          this.finishStage('<p class="text-gold font-bold">Waktu Babak 4 berakhir!</p>');
+        });
+
+        const renderRiddle = () => {
+          if (idx >= riddles.length) {
+            this.finishStage('<p class="text-emerald-300 font-bold">Hebat! Kamu berhasil mengidentifikasi para tokoh perumus dasar negara.</p>');
+            return;
+          }
+          const item = riddles[idx];
+          const potentialPts = cluesOpened === 1 ? 300 : (cluesOpened === 2 ? 200 : 120);
+
+          const body = document.getElementById('arena-stage-body');
+          body.innerHTML = `
+            <div class="max-w-2xl mx-auto space-y-5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-gold">TOKOH ${idx + 1} DARI ${riddles.length}</span>
+                <span class="px-3 py-1 rounded-full bg-gold/20 text-gold font-bold">Potensi Poin Saat Ini: ${potentialPts} PTS</span>
+              </div>
+
+              <!-- Kotak Petunjuk Bertahap -->
+              <div class="space-y-2.5">
+                ${item.clues.slice(0, cluesOpened).map((clue, cIdx) => `
+                  <div class="p-4 rounded-2xl bg-navy/90 border border-neon/40 text-xs sm:text-sm text-white flex items-start gap-3">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                    <span>${clue}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${cluesOpened < 3 ? `
+                <button type="button" id="btn-more-clue" class="px-4 py-2 rounded-xl bg-surface hover:bg-white/10 border border-gold/40 text-xs font-semibold text-gold transition flex items-center gap-1.5">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i> Buka Petunjuk Berikutnya (Poin berkurang)
+                </button>
+              ` : ''}
+
+              <div class="pt-2">
+                <p class="text-xs text-slate-400 mb-2.5 font-semibold">Siapakah tokoh yang dimaksud?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${item.options.map((opt, oIdx) => `
+                    <button type="button" data-oidx="${oIdx}" class="whoami-opt p-4 rounded-xl bg-surface hover:bg-neon/20 border border-white/15 hover:border-neon text-left text-xs sm:text-sm font-bold text-white transition">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          lucide.createIcons();
+
+          const btnClue = document.getElementById('btn-more-clue');
+          if (btnClue) {
+            btnClue.onclick = () => {
+              soundEngine.play('click');
+              cluesOpened++;
+              renderRiddle();
+            };
+          }
+
+          document.querySelectorAll('.whoami-opt').forEach(btn => {
+            btn.onclick = () => {
+              const chosen = Number(btn.dataset.oidx);
+              if (chosen === item.answer) {
+                soundEngine.play('correct');
+                this.updateLiveScore(this.stageScore + potentialPts);
+                app.popScore(potentialPts);
+              } else {
+                soundEngine.play('wrong');
+                app.toast(`Kurang tepat! Jawaban yang benar adalah ${item.options[item.answer]}.`, 'error');
+              }
+              idx++;
+              cluesOpened = 1;
+              renderRiddle();
+            };
+          });
+        };
+
+        renderRiddle();
+      },
+
+      /* ------------------------------------------------------------------------
+         BABAK 5: THE FINAL BATTLE (Studi Kasus HOTS Analisis Sejarah)
+         ------------------------------------------------------------------------ */
+      initStage5_FinalBattle() {
+        document.getElementById('arena-stage-tag').textContent = 'BABAK 5 • GRAND FINAL HOTS';
+        document.getElementById('arena-stage-title').textContent = 'THE FINAL BATTLE: STUDI KASUS';
+
+        const cases = GAME_DATA.finalBattle;
+        let idx = 0;
+
+        this.startCountdown(180, null, () => {
+          this.finishStage('<p class="text-gold font-bold">Waktu Final Battle selesai!</p>');
+        });
+
+        const renderCase = () => {
+          if (idx >= cases.length) {
+            this.finishStage('<p class="text-gold font-bold">Selamat! Kamu telah menaklukkan seluruh tantangan Final Battle Sejarah Lahirnya Pancasila!</p>');
+            return;
+          }
+          const c = cases[idx];
+          const body = document.getElementById('arena-stage-body');
+          body.innerHTML = `
+            <div class="max-w-3xl mx-auto space-y-5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-3 py-1 rounded-full bg-gold/20 text-gold font-bold">STUDI KASUS ${idx + 1} DARI ${cases.length}</span>
+                <span class="text-slate-400">Nilai: 300 PTS / Kasus</span>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-gradient-to-br from-navy to-[#16264a] border border-gold/40 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                ${c.caseStudy}
+              </div>
+
+              <h4 class="font-display font-bold text-sm sm:text-base text-white">${c.question}</h4>
+
+              <div class="space-y-2.5">
+                ${c.options.map((opt, oIdx) => `
+                  <button type="button" data-oidx="${oIdx}" class="final-opt w-full text-left p-4 rounded-xl bg-surface hover:bg-neon/20 border border-white/15 hover:border-neon text-xs sm:text-sm text-white transition flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-lg bg-navy border border-gold/40 text-gold font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${['A', 'B', 'C', 'D'][oIdx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+
+          document.querySelectorAll('.final-opt').forEach(btn => {
+            btn.onclick = () => {
+              const chosen = Number(btn.dataset.oidx);
+              if (chosen === c.answer) {
+                soundEngine.play('correct');
+                this.updateLiveScore(this.stageScore + 300);
+                app.popScore(300);
+              } else {
+                soundEngine.play('wrong');
+                app.toast('Analisis kurang tepat. Tetap fokus pada kasus berikutnya!', 'error');
+              }
+              idx++;
+              renderCase();
+            };
+          });
+        };
+
+        renderCase();
+      }
+    };
+
+    /* ==========================================================================
+       7. MODUL DASHBOARD GURU (teacher)
+       ========================================================================== */
+    const teacher = {
+      switchTab(tabName) {
+        soundEngine.play('click');
+        document.querySelectorAll('.t-tab').forEach(btn => {
+          const active = btn.dataset.ttab === tabName;
+          btn.classList.toggle('bg-neon', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('bg-navy', !active);
+          btn.classList.toggle('text-slate-300', !active);
+        });
+        ['monitor', 'config', 'gas'].forEach(t => {
+          document.getElementById('ttab-' + t).classList.toggle('hidden', t !== tabName);
+        });
+        if (tabName === 'monitor') this.renderMonitor();
+        if (tabName === 'config') {
+          document.getElementById('cfg-mode').value = app.state.config.mode;
+          document.getElementById('cfg-qt-time').value = app.state.config.qtTime;
+          document.getElementById('cfg-multiplier').value = String(app.state.config.multiplier);
+        }
+        if (tabName === 'gas') {
+          document.getElementById('gas-endpoint-url').value = app.state.config.gasUrl || '';
+        }
+      },
+
+      renderMonitor() {
+        const list = app.getSortedLeaderboard();
+        const tbody = document.getElementById('teacher-students-tbody');
+        tbody.innerHTML = list.map(p => `
+          <tr>
+            <td class="p-3 font-semibold text-white">${p.nama}</td>
+            <td class="p-3 text-slate-300">${p.kelas}</td>
+            <td class="p-3 text-slate-300">${p.scores[1] || 0}</td>
+            <td class="p-3 text-slate-300">${p.scores[2] || 0}</td>
+            <td class="p-3 text-slate-300">${p.scores[3] || 0}</td>
+            <td class="p-3 text-slate-300">${p.scores[4] || 0}</td>
+            <td class="p-3 text-slate-300">${p.scores[5] || 0}</td>
+            <td class="p-3 text-right font-display font-bold text-gold">${p.totalPoints}</td>
+          </tr>
+        `).join('');
+      },
+
+      saveConfig() {
+        app.state.config.mode = document.getElementById('cfg-mode').value;
+        app.state.config.qtTime = Number(document.getElementById('cfg-qt-time').value) || 15;
+        app.state.config.multiplier = Number(document.getElementById('cfg-multiplier').value) || 1;
+        app.saveToStorage();
+        soundEngine.play('correct');
+        app.toast('Pengaturan mode, waktu, dan pengali poin disimpan!', 'success');
+        if (app.state.currentView === 'dashboard') app.renderDashboard();
+      },
+
+      addCustomQuestion() {
+        const q = document.getElementById('custom-q-text').value.trim();
+        const opts = [
+          document.getElementById('custom-opt-0').value.trim(),
+          document.getElementById('custom-opt-1').value.trim(),
+          document.getElementById('custom-opt-2').value.trim(),
+          document.getElementById('custom-opt-3').value.trim()
+        ];
+        const ans = Number(document.getElementById('custom-q-ans').value);
+
+        if (!q || opts.some(o => !o)) {
+          app.toast('Lengkapi pertanyaan dan keempat opsi jawaban.', 'error');
+          return;
+        }
+        GAME_DATA.quickQuestions.push({ q, options: opts, answer: ans });
+        document.getElementById('custom-q-text').value = '';
+        [0, 1, 2, 3].forEach(i => document.getElementById('custom-opt-' + i).value = '');
+        soundEngine.play('correct');
+        app.toast(`Soal baru ditambahkan! Total bank soal Babak 3: ${GAME_DATA.quickQuestions.length} soal.`, 'success');
+      },
+
+      saveGasUrl() {
+        const url = document.getElementById('gas-endpoint-url').value.trim();
+        app.state.config.gasUrl = url;
+        app.saveToStorage();
+        soundEngine.play('correct');
+        app.toast(url ? 'URL Web App Google Apps Script berhasil disimpan!' : 'URL dikosongkan (Mode Lokal Aktif).', 'success');
+      },
+
+      copyGasCode() {
+        const textarea = document.getElementById('gas-source-code');
+        textarea.select();
+        document.execCommand('copy');
+        soundEngine.play('correct');
+        app.toast('Seluruh kode Code.gs berhasil disalin ke clipboard!', 'success');
+      },
+
+      exportCSV() {
+        const list = app.getSortedLeaderboard();
+        let csv = 'Peringkat,Nama Lengkap,Kelas,Babak 1,Babak 2,Babak 3,Babak 4,Babak 5,Total Poin\n';
+        list.forEach((p, idx) => {
+          csv += `${idx + 1},"${p.nama}","${p.kelas}",${p.scores[1] || 0},${p.scores[2] || 0},${p.scores[3] || 0},${p.scores[4] || 0},${p.scores[5] || 0},${p.totalPoints}\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'Rekap_Clash_Of_Champions_Pancasila.csv';
+        link.click();
+        soundEngine.play('correct');
+        app.toast('File rekap Excel/CSV berhasil diunduh!', 'success');
+      },
+
+      async generateDocsReport() {
+        soundEngine.play('click');
+        if (app.state.config.gasUrl) {
+          app.toast('Mengirim perintah pembuatan dokumen laporan ke Google Docs...', 'info');
+          app.postToGAS({ action: 'createDocsReport' });
+        } else {
+          app.toast('Tips: Hubungkan URL Web App GAS pada Tab 3 untuk membuat file Google Docs langsung di Google Drive Anda!', 'info');
+        }
+      },
+
+      resetCompetition() {
+        localStorage.removeItem('coc_pancasila_user');
+        localStorage.removeItem('coc_pancasila_participants');
+        app.state.user = null;
+        app.state.participants = [];
+        app.seedDemoParticipantsIfEmpty();
+        soundEngine.play('click');
+        app.toast('Sesi kompetisi berhasil diulang dari awal!', 'success');
+        app.closeTeacherModal();
+        app.navigate('cover');
+      }
+    };
+
+    /* ==========================================================================
+       8. EFEK VISUAL PARTIKEL LATAR & CONFETTI KEMENANGAN
+       ========================================================================== */
+    function initParticles() {
+      const canvas = document.getElementById('particle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        gold: Math.random() > 0.6
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold ? 'rgba(245, 199, 94, 0.55)' : 'rgba(37, 139, 255, 0.55)';
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 5 + 3,
+        color: ['#F5C75E', '#258BFF', '#10B981', '#FFFFFF'][Math.floor(Math.random() * 4)],
+        vy: Math.random() * 3 + 2,
+        rot: Math.random() * 360
+      }));
+
+      let frames = 0;
+      function animateConfetti() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (frames < 180) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+      app.init();
+    });
+  </script>
+</body>
+</html>
